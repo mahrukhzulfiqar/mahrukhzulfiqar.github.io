@@ -370,3 +370,15 @@ li.has-photo > div { cursor: pointer; }
 .steps ul { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); }
 .offer .who { margin-top: 1.25rem; max-width: 46rem; color: var(--ink-soft); }
 @media (max-width: 52rem) { .offer-grid, .offer-grid.two { grid-template-columns: 1fr; } }
+/* languages, proof strip, language switch */
+.intro .langs { font-size: 0.9rem; color: var(--ink-faint); margin: 1rem 0 0; }
+.proof-strip { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; padding: 0 0 1rem; }
+.proof-strip figure { margin: 0; padding: 1.1rem 1.25rem; border-radius: 14px; background: var(--tint); }
+.proof-strip blockquote { margin: 0 0 0.5rem; font-size: 1.02rem; line-height: 1.5; color: var(--ink); }
+.proof-strip blockquote::before { content: "\201C"; color: var(--amber); font-weight: 700; }
+.proof-strip blockquote::after { content: "\201D"; color: var(--amber); font-weight: 700; }
+.proof-strip figcaption { font-size: 0.85rem; color: var(--ink-faint); }
+.proof-strip .all-recs { grid-column: 1 / -1; margin: 0; font-size: 0.92rem; }
+.site-head nav a.lang { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; border: 1.5px solid var(--line); border-radius: 999px; padding: 0.3rem 0.6rem; color: var(--ink); }
+.site-head nav a.lang:hover { border-color: var(--ink); }
+@media (max-width: 52rem) { .proof-strip { grid-template-columns: 1fr; } }
