@@ -67,7 +67,6 @@
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)){msg.textContent=T.bad;return;}
     var domain=email.split("@")[1];
     if(FREE.indexOf(domain)>-1){msg.textContent=T.free;return;}
-    if(f.action.indexOf("xqpqolda")>-1){msg.textContent=T.fail;return;}
     msg.className="form-msg"; msg.textContent=T.sending;
     fetch(f.action,{method:"POST",body:d,headers:{Accept:"application/json"}}).then(function(r){
       if(r.ok){f.reset(); msg.className="form-msg ok"; msg.textContent=T.ok;} else {msg.className="form-msg error"; msg.textContent=T.fail;}
