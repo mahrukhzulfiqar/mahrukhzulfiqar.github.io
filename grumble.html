@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What do Danes grumble about? Grumble case study, Mahrukh Zulfiqar</title>
+<meta name="description" content="Grumble product case study: an AI-tagged data pipeline that turns Danish app reviews into a ranked product backlog.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What do Danes grumble about? Grumble case study, Mahrukh Zulfiqar">
+<meta property="og:description" content="Grumble product case study: an AI-tagged data pipeline that turns Danish app reviews into a ranked product backlog.">
+<meta property="og:url" content="https://mahrukhzulfiqar.github.io/grumble.html">
+<meta property="og:image" content="https://mahrukhzulfiqar.github.io/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+  <a class="home" href="index.html" aria-label="Home, Mahrukh Zulfiqar" title="Home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></a>
+  <nav aria-label="Main">
+    <a href="index.html#experience">Experience</a>
+    <a href="index.html#projects" aria-current="page">Projects</a>
+    <a href="index.html#conferences">Workshops &amp; conferences</a>
+    <a href="about.html">About me</a>
+    <a class="pill" href="contact.html">Contact me</a>
+    <a class="lang" href="da/index.html" hreflang="da" lang="da" title="Dansk version">DA</a>
+  </nav>
+</header>
+<main>
+<article class="article cs">
+  <p><a class="back" href="index.html#projects">Back to projects</a></p>
+  <p class="meta-line">Grumble, personal product case study</p>
+  <h1>What do Danes grumble about in their everyday apps?</h1>
+  <p class="sub">A data pipeline with an AI step inside it that turns public app reviews into a ranked backlog, every morning, with the users' own words as evidence.</p>
+  <dl class="cs-meta">
+    <div><dt>Role</dt><dd>Product owner and builder</dd></div>
+    <div><dt>Duration</dt><dd>November 2026</dd></div>
+    <div><dt>Status</dt><dd>v0.1, running on real data</dd></div>
+  </dl>
+  <div class="links"><a class="btn primary" href="img/grumble/dashboard.html">Open the dashboard</a><a class="btn" href="https://github.com/mahrukhzulfiqar/grumble">Code and product docs</a></div>
+
+  <p>Grumble reads public App Store reviews for DSB, Rejsekort and MobilePay. Claude tags each review with a theme, a sentiment and a severity, in Danish or English. The results are modelled in DuckDB, and plain SQL ranks the problems by how many unhappy users mention them, how serious they are and whether they are growing. The output is a backlog: a user story, acceptance criteria and real quotes for each problem.</p>
+  <p>I chose the apps, defined the questions, designed the data model and the scoring, built the pipeline and tests, and wrote the product docs. It is a solo project.</p>
+
+  <figure class="vis">
+    <img src="img/grumble/findings.svg" alt="Top three problems per app. DSB: tickets and check-in, payments, crashes. Rejsekort: tickets and check-in, payments, login. MobilePay: name change to Vipps, payments, updates." loading="lazy">
+    <figcaption>The top three problems per app, from 1,450 reviews written between January 2025 and November 2026.</figcaption>
+  </figure>
+
+  <div class="stat-strip">
+    <div><strong>1,450</strong><span>public reviews, 82% in Danish</span></div>
+    <div><strong>584</strong><span>unhappy reviews (1 or 2 stars) tagged and ranked</span></div>
+    <div><strong>0</strong><span>reviewer names stored in the shared history</span></div>
+  </div>
+
+  <h2>Context and responsibility</h2>
+  <p>Product teams have thousands of public reviews and rarely a routine for using them. Someone reads a batch before a planning meeting, and the loudest review wins the argument. I wanted to show what the routine could look like: owned data, a repeatable pipeline, AI where language needs understanding, and a ranking a product owner can defend.</p>
+  <p>I picked three apps most people in Denmark use every week. They have plenty of reviews, most of them in Danish, which is where off-the-shelf English tools struggle.</p>
+
+  <h2>Problem and questions</h2>
+  <p>A product owner planning the next sprint needs three answers, with evidence:</p>
+  <ul>
+    <li><strong>What are users unhappy about,</strong> in their own words?</li>
+    <li><strong>Which problem should we fix first,</strong> and why that one and not the loudest one?</li>
+    <li><strong>Is it getting better or worse</strong> since the last release?</li>
+  </ul>
+
+  <h2>Options and decision</h2>
+  <table>
+    <thead><tr><th>Option</th><th>What it optimised for</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td>Read reviews by hand each quarter</td><td>No setup, human judgement</td><td>Rejected. Slow, not repeatable, and misses problems as they start.</td></tr>
+      <tr><td>Ask a language model to summarise all reviews</td><td>The fastest path to a readable answer</td><td>Rejected. Summaries change between runs and cannot be traced back to counts.</td></tr>
+      <tr><td>AI tags each review, SQL ranks the problems <span class="chosen">Chosen</span></td><td>Understanding of Danish text with a ranking anyone can check</td><td>Chosen. Claude labels each review against a fixed theme list; the priority score is plain SQL.</td></tr>
+    </tbody>
+  </table>
+  <p>The principle, the same as in Agent Check: AI where judgement about language is needed, plain rules where the decision has to be explained.</p>
+
+  <h3>What I deliberately did not build</h3>
+  <ul>
+    <li><strong>An estimate of how many users are affected.</strong> Unhappy users write more reviews, so Grumble ranks problems against each other instead.</li>
+    <li><strong>Replies to reviews.</strong> That is a support tool, not a prioritisation tool.</li>
+    <li><strong>Free-text AI themes.</strong> A fixed list keeps the numbers comparable from one day to the next.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <figure class="vis">
+    <img src="img/grumble/architecture.svg" alt="Ingest Apple reviews, bronze raw store kept locally, silver cleaning without names, Claude tagging, gold DuckDB models, and a ranked backlog." loading="lazy">
+  </figure>
+  <ul>
+    <li><strong>Bronze, silver, gold.</strong> Raw reviews stay on my machine because they include names. The cleaned silver layer drops author fields, removes duplicates and stops the run if more than 2% of rows are broken. Six SQL models in DuckDB build the facts, dimensions and the backlog mart.</li>
+    <li><strong>History that grows.</strong> Apple only serves the latest 500 reviews per app, so the cleaned reviews are kept in the repo and each daily run adds only what is new.</li>
+    <li><strong>AI with guardrails.</strong> Claude gets reviews in batches of 40 through a forced tool call, at temperature 0, with the reviews passed as data and not as instructions. Results are cached by content, so each review is paid for once. Without an API key it falls back to an offline keyword tagger, and the dashboard says which one produced the numbers.</li>
+    <li><strong>Score.</strong> Share of the app's unhappy reviews that mention the problem, times a severity weight, times momentum over the last 30 days.</li>
+  </ul>
+
+  <figure class="vis">
+    <img src="img/grumble/dashboard.jpg" alt="Grumble dashboard: reviews, average rating and share of 1 or 2 stars per app, negative reviews by theme, and the ranked backlog with user stories and quotes." loading="lazy">
+    <figcaption>The daily dashboard. Each backlog item has a user story, acceptance criteria and the quotes behind it.</figcaption>
+  </figure>
+
+  <h2>What it found</h2>
+  <ul>
+    <li><strong>Rejsekort:</strong> checking in and out is the clear first priority. 91 unhappy reviews mention it, 28 of them rated high severity, such as fines or wrong fares, and mentions are growing.</li>
+    <li><strong>DSB:</strong> tickets and payments are almost level. Payment and login complaints both rose between the last two 30-day windows; the numbers are small, and catching that direction early is what momentum is for.</li>
+    <li><strong>MobilePay:</strong> the biggest complaint is not a bug. It is the <strong>name change to Vipps</strong>, in 44 unhappy reviews. I only found it because 20% of MobilePay complaints landed in "other", so I read them. The backlog item is about explaining the change, not about code.</li>
+  </ul>
+
+  <h2>Trade-offs</h2>
+  <ul>
+    <li><strong>Fixed themes over open discovery:</strong> stable numbers, but a new kind of complaint sits in "other" until someone adds it. Watching the size of "other" is part of the routine.</li>
+    <li><strong>Momentum in the score:</strong> brings new problems up early, but small numbers move it a lot, so it is capped.</li>
+    <li><strong>Dropping reviewer names:</strong> GDPR data minimisation, at the cost of not spotting repeat reviewers.</li>
+  </ul>
+
+  <h2>Result and limits</h2>
+  <blockquote><p><strong>How good is the tagging?</strong> Not measured yet, and I would rather say so. The keyword baseline was tuned by reading these same reviews, so it flatters itself. The repo has a 60-review labelling sheet and a scorer, to compare the keyword and Claude taggers against human labels. Target: 80% agreement.</p></blockquote>
+  <p>Other limits: App Store only, no Google Play yet, and nobody outside has used it.</p>
+  <p><strong>How I would measure success:</strong> whether a product owner can name the top problem for their app in under a minute from the dashboard, and whether a new problem shows up in momentum within a week of it starting.</p>
+
+  <h2>Learning</h2>
+  <p>The most useful finding came from the part the tool could not tag. Keeping an "other" bucket and reading it is how the Vipps rebrand showed up. A pipeline that hides what it does not understand would have missed the main story for MobilePay.</p>
+  <p>Next: label the evaluation set, run the Claude tagger side by side, add Google Play, and mark app releases on the timeline.</p>
+
+  <h2>Evidence note</h2>
+  <p class="note-small">All figures come from Apple's public customer-review feed for Denmark, pulled on 28 November 2026, and are reproducible from the code. Grumble is not affiliated with DSB, Rejsekort or MobilePay/Vipps. Every decision is in the <a href="https://github.com/mahrukhzulfiqar/grumble/blob/main/docs/product/decisions.md">decision log</a>.</p>
+
+  <h2>Related work</h2>
+  <ul class="related">
+    <li><a href="agentcheck.html">Agent Check: how much freedom should an AI agent get?</a></li>
+    <li><a href="careerops.html">career-ops-dk: an agentic job-search pipeline</a></li>
+  </ul>
+</article>
+
+</main>
+<footer class="site-foot">
+  <p>Mahrukh Zulfiqar, Copenhagen</p>
+  <p><a href="mailto:mahrukzulfiqar@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/mahrukhzulfiqar/">LinkedIn</a> &nbsp; <a href="https://github.com/mahrukhzulfiqar">GitHub</a></p>
+</footer>
+</div>
+</body>
+</html>
