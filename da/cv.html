@@ -36,12 +36,12 @@
 <main>
 <section class="contact-page cv-request" aria-labelledby="cv-h">
   <h1 id="cv-h">Anmod om mit CV</h1>
-  <p class="lead-sm">Skriv din arbejdsmail, så sender jeg dig mit CV personligt, som regel inden for en dag. Private mailadresser som Gmail eller Hotmail kan ikke bruges.</p>
+  <p class="lead-sm">Skriv din arbejdsmail og en kort beskrivelse af, hvorfor du har brug for mit CV. Jeg gennemgår din anmodning og svarer inden for 2 arbejdsdage. Private mailadresser som Gmail eller Hotmail kan ikke bruges.</p>
   <form id="cv-form" class="cv-form" action="https://formspree.io/f/xqpqolda" method="POST" novalidate>
     <label>Navn<input name="name" autocomplete="name" required></label>
     <label>Virksomhed<input name="company" autocomplete="organization" required></label>
     <label>Arbejdsmail<input name="email" type="email" autocomplete="email" required></label>
-    <label>Hvad skal det bruges til? (valgfrit)<textarea name="message" rows="3" placeholder="fx en rolle som Product Manager i vores dataplatform-team"></textarea></label>
+    <label>Hvorfor har du brug for mit CV?<textarea name="message" rows="3" required placeholder="fx en rolle som Product Manager i vores dataplatform-team"></textarea></label>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <input type="hidden" name="_subject" value="CV request from the website">
     <p class="form-msg" id="cv-msg" role="status" aria-live="polite"></p>
@@ -54,18 +54,18 @@
   var FREE=['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.dk', 'outlook.com', 'outlook.dk', 'live.com', 'live.dk', 'msn.com', 'yahoo.com', 'yahoo.dk', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.net', 'mail.com', 'yandex.com', 'zoho.com', 'jubii.dk', 'mail.dk', 'stofanet.dk', 'tdcadsl.dk', 'webspeed.dk', 'get2net.dk', 'privat.dk', 'sol.dk', 'ofir.dk'];
   var f=document.getElementById("cv-form"), msg=document.getElementById("cv-msg");
   var T={
-    missing:"Udfyld venligst navn, virksomhed og arbejdsmail.",
+    missing:"Udfyld venligst navn, virksomhed, arbejdsmail og hvorfor du har brug for mit CV.",
     bad:"Skriv venligst en gyldig mailadresse.",
     free:"Brug venligst din arbejdsmail, ikke en privat adresse som Gmail eller Hotmail.",
     sending:"Sender...",
-    ok:"Tak. Jeg sender mit CV til din arbejdsmail snarest.",
+    ok:"Tak. Jeg gennemgår din anmodning og svarer inden for 2 arbejdsdage.",
     fail:"Noget gik galt. Skriv i stedet til mig på mahrukzulfiqar@gmail.com."
   };
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var d=new FormData(f), email=(d.get("email")||"").trim().toLowerCase();
     msg.className="form-msg error";
-    if(!d.get("name").trim()||!d.get("company").trim()||!email){msg.textContent=T.missing;return;}
+    if(!d.get("name").trim()||!d.get("company").trim()||!email||!(d.get("message")||"").trim()){msg.textContent=T.missing;return;}
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)){msg.textContent=T.bad;return;}
     var domain=email.split("@")[1];
     if(FREE.indexOf(domain)>-1){msg.textContent=T.free;return;}
