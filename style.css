@@ -431,3 +431,10 @@ li.has-photo > div { cursor: pointer; }
 
 .photo-intro .btn { display: inline-flex; align-items: center; gap: 0.5rem; }
 .btn .ig { flex-shrink: 0; }
+
+/* contact icons */
+.contact-icons { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.contact-icons a { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--ink); width: 6.5rem; padding: 1.1rem 0.5rem; border: 1px solid var(--line); border-radius: 18px; background: var(--tint); }
+.contact-icons a:hover { border-color: var(--ink); }
+.ci-ic svg { width: 30px; height: 30px; display: block; }
+.ci-t { font-weight: 600; font-size: 0.95rem; }
