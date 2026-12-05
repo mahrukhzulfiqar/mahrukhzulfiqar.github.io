@@ -438,3 +438,24 @@ li.has-photo > div { cursor: pointer; }
 .contact-icons a:hover { border-color: var(--ink); }
 .ci-ic svg { width: 30px; height: 30px; display: block; }
 .ci-t { font-weight: 600; font-size: 0.95rem; }
+
+/* home teasers */
+.teasers-sec { padding: 3rem 0 1rem; }
+.teasers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.teasers a { display: flex; flex-direction: column; height: 100%; padding: 1.5rem; border-radius: 18px; background: var(--tint); text-decoration: none; border: 1px solid transparent; }
+.teasers a:hover { border-color: var(--ink); }
+.teasers h3 { margin: 0 0 0.5rem; font-size: 1.3rem; }
+.teasers p { margin: 0 0 1.25rem; color: var(--ink-soft); flex: 1; }
+.teasers .go, .callout .go { font-weight: 600; font-size: 0.95rem; }
+@media (max-width: 52rem) { .teasers { grid-template-columns: 1fr; } }
+/* speaking callout */
+.callout { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-top: 1.75rem; padding: 1.25rem 1.5rem; border-radius: 18px; background: var(--tint); border-left: 4px solid var(--amber); text-decoration: none; }
+.callout strong { display: block; font-size: 1.1rem; margin-bottom: 0.2rem; }
+.callout > span > span { color: var(--ink-soft); }
+.callout .go { flex-shrink: 0; }
+.callout:hover .go { text-decoration: underline; }
+@media (max-width: 40rem) { .callout { flex-direction: column; align-items: flex-start; } }
+/* footer icons */
+.foot-icons { display: flex; gap: 1rem; }
+.foot-icons a { color: var(--ink-soft); display: inline-flex; }
+.foot-icons a:hover { color: var(--ink); }
