@@ -459,3 +459,27 @@ li.has-photo > div { cursor: pointer; }
 .foot-icons { display: flex; gap: 1rem; }
 .foot-icons a { color: var(--ink-soft); display: inline-flex; }
 .foot-icons a:hover { color: var(--ink); }
+
+/* home: stats strip and featured project */
+.stats { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats li + li { border-left: 1px solid var(--line); }
+.stats a { display: block; padding: 1.4rem 1.5rem; text-decoration: none; height: 100%; }
+.stats li:first-child a { padding-left: 0; }
+.stats strong { display: block; font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.stats span { display: block; margin-top: 0.4rem; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.45; }
+.stats a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.featured { padding: 3rem 0 0.5rem; }
+.feat-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; align-items: center; padding: 2rem; border-radius: 22px; background: var(--tint); text-decoration: none; border: 1px solid transparent; }
+.feat-card:hover { border-color: var(--ink); }
+.feat-text .meta { margin: 0 0 0.5rem; color: var(--ink-faint); font-size: 0.9rem; }
+.feat-text h2 { margin: 0 0 0.75rem; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.2; }
+.feat-text p { color: var(--ink-soft); margin: 0 0 1.25rem; }
+.feat-art img { width: 100%; height: auto; display: block; border-radius: 14px; background: #fff; }
+.feat-more { margin: 0.9rem 0 0; text-align: right; font-weight: 600; font-size: 0.95rem; }
+.featured + .proof-strip { margin-top: 2.5rem; }
+@media (max-width: 52rem) {
+  .feat-card { grid-template-columns: 1fr; padding: 1.4rem; }
+  .stats { grid-template-columns: 1fr; }
+  .stats li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .stats a, .stats li:first-child a { padding: 1rem 0; }
+}
