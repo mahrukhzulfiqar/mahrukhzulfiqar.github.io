@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <div class="wrap">
@@ -35,8 +35,11 @@
 <div class="page-head">
   <p class="label">About me</p>
   <h1>Hi, I'm Mahrukh.</h1>
+  <p>Technical Product Manager at work. Photographer, maker and home cook the rest of the time.</p>
+  <nav class="jump" aria-label="On this page"><a href="#work">How I work</a><a href="#personality">My personality</a><a href="#photography">Photography</a><a href="#hobbies">Hobbies and interests</a></nav>
 </div>
-<section aria-label="About me" style="padding-top:1rem">
+<section id="work" class="about-sec" aria-labelledby="work-h">
+  <div class="section-title"><h2 id="work-h">How I work</h2></div>
   <div class="about">
     <div class="about-main">
       <p>I work between stakeholders and engineering, translating business needs into technical requirements and back again, and back again when the first answer wasn't quite right.</p>
@@ -47,7 +50,6 @@
       <div><dt>Based in</dt><dd>Copenhagen, Denmark</dd></div>
       <div><dt>Languages</dt><dd>English, Danish, Urdu</dd></div>
       <div><dt>Volunteering</dt><dd>Vice-President, Cardiff University Cyber Security Society; student mentor; chair of the Student Staff Panel; English teacher with the Danish Red Cross Youth (Ungdommens Røde Kors)</dd></div>
-      <div><dt>Outside work</dt><dd>Running, tennis and family time</dd></div>
     </dl>
   </div>
   <div class="quotes">
@@ -61,6 +63,47 @@
     </figure>
     <p class="all-recs"><a href="https://www.linkedin.com/in/mahrukhzulfiqar/details/recommendations/">Read all recommendations on LinkedIn</a></p>
   </div>
+
+</section>
+
+<section id="personality" class="about-sec" aria-labelledby="pers-h">
+  <div class="section-title"><h2 id="pers-h">My personality</h2></div>
+  <ul class="traits"><li class="trait"><span class="trait-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12" fill="none" stroke="#16233f" stroke-width="3"/><path d="M30 30l10 10" stroke="#16233f" stroke-width="3.5" stroke-linecap="round"/><path d="M16 21h10M21 16v10" stroke="#e3a12f" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Curious</h3><p>I like taking things apart to see how they actually work. At work that means prototyping early; outside work it means patterns, recipes and camera settings.</p></li><li class="trait"><span class="trait-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h30" stroke="#16233f" stroke-width="3.5" stroke-linecap="round"/><path d="M28 14l11 10-11 10" fill="none" stroke="#16233f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="24" r="4" fill="#e3a12f"/></svg></span><h3>Direct</h3><p>I say what I see early and plainly. A plan is cheaper to fix on day one than to defend later.</p></li><li class="trait"><span class="trait-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h8V30H8zM20 40h8V20h-8zM32 40h8V8h-8z" fill="#f4f6f9" stroke="#16233f" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 8h8v6h-8z" fill="#e3a12f"/></svg></span><h3>High standards</h3><p>I set high expectations for myself, and I keep building things in the open so I keep learning.</p></li><li class="trait"><span class="trait-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="15" r="6" fill="none" stroke="#16233f" stroke-width="3"/><circle cx="33" cy="19" r="5" fill="#e3a12f"/><path d="M5 40c1-8 5-13 11-13s10 5 11 13M25 40c1-6 4-10 8-10s7 4 8 10" fill="none" stroke="#16233f" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Lifts others</h3><p>I mentor people looking for work in tech in Denmark, and I speak about women in tech.</p></li></ul>
+</section>
+
+<section id="photography" class="about-sec" aria-labelledby="photo-h">
+  <div class="section-title"><h2 id="photo-h">Photography</h2></div>
+  <div class="photo-intro"><p>I photograph travel, everyday moments and faith, mostly between Denmark and Pakistan. You can find it on Instagram at <a href="https://www.instagram.com/photography.mahrukh/">@photography.mahrukh</a>. The account is private, so send a follow request.</p><a class="btn" href="https://www.instagram.com/photography.mahrukh/">Follow on Instagram</a></div>
+  <ul class="photo-grid"><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Travel, @photography.mahrukh on Instagram"><img src="img/photography/1.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Travel</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Moments, @photography.mahrukh on Instagram"><img src="img/photography/2.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Moments</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Faith, @photography.mahrukh on Instagram"><img src="img/photography/3.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Faith</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Denmark, @photography.mahrukh on Instagram"><img src="img/photography/4.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Denmark</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Pakistan, @photography.mahrukh on Instagram"><img src="img/photography/5.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Pakistan</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Light, @photography.mahrukh on Instagram"><img src="img/photography/6.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Light</span></a></li></ul>
+</section>
+
+<section id="hobbies" class="about-sec" aria-labelledby="hob-h">
+  <div class="section-title"><h2 id="hob-h">Hobbies and interests</h2></div>
+  <ul class="hobbies"><li class="hobby"><div class="hobby-art"><svg viewBox="0 0 260 150" role="img" aria-label="A dashed sketch of a garment becomes a finished dress on a stand"><rect width="260" height="150" rx="14" fill="#f4f6f9"/>
+<g fill="none" stroke="#55617a" stroke-width="1.6" stroke-dasharray="4 4"><path d="M38 34c8-6 22-6 30 0l6 16-10 6 4 58H38l4-58-10-6z"/></g>
+<path d="M118 75h26" stroke="#e3a12f" stroke-width="2.5" stroke-linecap="round"/><path d="M138 68l8 7-8 7" fill="none" stroke="#e3a12f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 30c8-6 22-6 30 0l7 18-11 6 6 60h-34l6-60-11-6z" fill="#fff" stroke="#16233f" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M190 30c4 10 26 10 30 0" fill="none" stroke="#16233f" stroke-width="2"/><path d="M205 120v14M196 134h18" stroke="#16233f" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="205" cy="62" r="2" fill="#e3a12f"/><circle cx="205" cy="74" r="2" fill="#e3a12f"/><circle cx="205" cy="86" r="2" fill="#e3a12f"/>
+<text x="53" y="138" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Sketch</text><text x="205" y="148" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit"></text></svg></div><h3>Designing and sewing clothes</h3><p>I design and sew clothes. It is its own kind of prototyping: sketch, test the fit, adjust.</p></li><li class="hobby"><div class="hobby-art"><svg viewBox="0 0 260 150" role="img" aria-label="A dashed travel route between Denmark and Pakistan with stops along the way"><rect width="260" height="150" rx="14" fill="#f4f6f9"/>
+<path d="M44 92C90 20 170 20 216 70" fill="none" stroke="#16233f" stroke-width="2.2" stroke-dasharray="5 5"/>
+<path d="M120 36l14 5-10 10" fill="none" stroke="#16233f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 127 43)"/>
+<circle cx="44" cy="92" r="7" fill="#16233f"/><circle cx="216" cy="70" r="7" fill="#e3a12f"/>
+<circle cx="150" cy="110" r="4" fill="#cfd6df"/><circle cx="92" cy="118" r="4" fill="#cfd6df"/><circle cx="190" cy="118" r="4" fill="#cfd6df"/>
+<text x="44" y="116" text-anchor="middle" font-size="12" font-weight="600" fill="#16233f" font-family="inherit">Denmark</text>
+<text x="216" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#16233f" font-family="inherit">Pakistan</text>
+<text x="150" y="136" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">and everywhere in between</text></svg></div><h3>Travelling</h3><p>I love seeing new places, and travelling is where most of my photos come from.</p></li><li class="hobby"><div class="hobby-art"><svg viewBox="0 0 260 150" role="img" aria-label="A cooking pot and a plate of food"><rect width="260" height="150" rx="14" fill="#f4f6f9"/>
+<path d="M70 44c-6-10 6-14 0-24M88 44c-6-10 6-14 0-24M106 44c-6-10 6-14 0-24" fill="none" stroke="#cfd6df" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 56h76v34a20 20 0 0 1-20 20H70a20 20 0 0 1-20-20z" fill="#fff" stroke="#16233f" stroke-width="2.4"/>
+<path d="M40 60h10M126 60h10" stroke="#16233f" stroke-width="3" stroke-linecap="round"/><path d="M50 56h76" stroke="#e3a12f" stroke-width="5"/>
+<circle cx="190" cy="80" r="34" fill="#fff" stroke="#16233f" stroke-width="2.4"/><circle cx="190" cy="80" r="22" fill="none" stroke="#cfd6df" stroke-width="2"/>
+<circle cx="182" cy="74" r="5" fill="#e3a12f"/><circle cx="198" cy="84" r="4" fill="#16233f" opacity=".7"/><circle cx="186" cy="90" r="3" fill="#e3a12f" opacity=".7"/>
+<text x="88" y="132" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Cook it at home</text><text x="190" y="132" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Try it there</text></svg></div><h3>Trying new food and cooking</h3><p>Wherever I go I try the local food, then I try to cook it again at home.</p></li><li class="hobby"><div class="hobby-art"><svg viewBox="0 0 260 150" role="img" aria-label="A tennis ball and a running route"><rect width="260" height="150" rx="14" fill="#f4f6f9"/>
+<circle cx="70" cy="66" r="26" fill="#fff" stroke="#16233f" stroke-width="2.4"/><path d="M48 54c14 6 30 6 44 0M48 78c14-6 30-6 44 0" fill="none" stroke="#e3a12f" stroke-width="2"/>
+<path d="M150 104c10-34 26-50 50-58" fill="none" stroke="#16233f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 7"/>
+<circle cx="214" cy="42" r="8" fill="#e3a12f"/>
+<path d="M130 112h100" stroke="#cfd6df" stroke-width="2.4" stroke-linecap="round"/>
+<text x="70" y="118" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Tennis and padel</text><text x="186" y="134" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Running</text></svg></div><h3>Moving and family time</h3><p>Running, tennis and padel keep me going, and time with my family keeps me grounded.</p></li></ul>
 </section>
 
 </main>

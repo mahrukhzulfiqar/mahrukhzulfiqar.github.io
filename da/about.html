@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=24">
+<link rel="stylesheet" href="../style.css?v=25">
 </head>
 <body>
 <div class="wrap">
@@ -37,8 +37,11 @@
 <div class="page-head">
   <p class="label">Om mig</p>
   <h1>Hej, jeg er Mahrukh.</h1>
+  <p>Technical Product Manager på arbejdet. Fotograf, skaber og hjemmekok resten af tiden.</p>
+  <nav class="jump" aria-label="På denne side"><a href="#work">Sådan arbejder jeg</a><a href="#personality">Min personlighed</a><a href="#photography">Fotografi</a><a href="#hobbies">Hobbyer og interesser</a></nav>
 </div>
-<section aria-label="Om mig" style="padding-top:1rem">
+<section id="work" class="about-sec" aria-labelledby="work-h">
+  <div class="section-title"><h2 id="work-h">Sådan arbejder jeg</h2></div>
   <div class="about">
     <div class="about-main">
       <p>Jeg arbejder mellem interessenter og udvikling og oversætter forretningsbehov til tekniske krav og tilbage igen, og tilbage igen, når det første svar ikke helt ramte.</p>
@@ -49,7 +52,6 @@
       <div><dt>Bor i</dt><dd>København</dd></div>
       <div><dt>Sprog</dt><dd>Dansk, engelsk, urdu</dd></div>
       <div><dt>Frivilligt arbejde</dt><dd>Næstformand, Cardiff University Cyber Security Society; studentermentor; formand for Student Staff Panel; engelsklærer i Ungdommens Røde Kors</dd></div>
-      <div><dt>Fritid</dt><dd>Løb, tennis og tid med familien</dd></div>
     </dl>
   </div>
   <div class="quotes">
@@ -63,6 +65,47 @@
     </figure>
     <p class="all-recs"><a href="https://www.linkedin.com/in/mahrukhzulfiqar/details/recommendations/">Læs alle anbefalinger på LinkedIn</a></p>
   </div>
+
+</section>
+
+<section id="personality" class="about-sec" aria-labelledby="pers-h">
+  <div class="section-title"><h2 id="pers-h">Min personlighed</h2></div>
+  <ul class="traits"><li class="trait"><span class="trait-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12" fill="none" stroke="#16233f" stroke-width="3"/><path d="M30 30l10 10" stroke="#16233f" stroke-width="3.5" stroke-linecap="round"/><path d="M16 21h10M21 16v10" stroke="#e3a12f" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Nysgerrig</h3><p>Jeg kan lide at skille ting ad for at se, hvordan de faktisk virker. På arbejdet betyder det tidlige prototyper; i fritiden mønstre, opskrifter og kameraindstillinger.</p></li><li class="trait"><span class="trait-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h30" stroke="#16233f" stroke-width="3.5" stroke-linecap="round"/><path d="M28 14l11 10-11 10" fill="none" stroke="#16233f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="24" r="4" fill="#e3a12f"/></svg></span><h3>Direkte</h3><p>Jeg siger, hvad jeg ser, tidligt og klart. En plan er billigere at rette på dag ét end at forsvare senere.</p></li><li class="trait"><span class="trait-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h8V30H8zM20 40h8V20h-8zM32 40h8V8h-8z" fill="#f4f6f9" stroke="#16233f" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 8h8v6h-8z" fill="#e3a12f"/></svg></span><h3>Høje ambitioner</h3><p>Jeg har høje forventninger til mig selv, og jeg bygger ting åbent, så jeg bliver ved med at lære.</p></li><li class="trait"><span class="trait-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="15" r="6" fill="none" stroke="#16233f" stroke-width="3"/><circle cx="33" cy="19" r="5" fill="#e3a12f"/><path d="M5 40c1-8 5-13 11-13s10 5 11 13M25 40c1-6 4-10 8-10s7 4 8 10" fill="none" stroke="#16233f" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Løfter andre</h3><p>Jeg er mentor for folk, der søger arbejde i tech i Danmark, og holder oplæg om kvinder i tech.</p></li></ul>
+</section>
+
+<section id="photography" class="about-sec" aria-labelledby="photo-h">
+  <div class="section-title"><h2 id="photo-h">Fotografi</h2></div>
+  <div class="photo-intro"><p>Jeg fotograferer rejser, hverdagsøjeblikke og tro, mest mellem Danmark og Pakistan. Du finder det på Instagram som <a href="https://www.instagram.com/photography.mahrukh/">@photography.mahrukh</a>. Kontoen er privat, så send en følgeanmodning.</p><a class="btn" href="https://www.instagram.com/photography.mahrukh/">Følg på Instagram</a></div>
+  <ul class="photo-grid"><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Rejser, @photography.mahrukh on Instagram"><img src="../img/photography/1.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Rejser</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Øjeblikke, @photography.mahrukh on Instagram"><img src="../img/photography/2.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Øjeblikke</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Tro, @photography.mahrukh on Instagram"><img src="../img/photography/3.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Tro</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Danmark, @photography.mahrukh on Instagram"><img src="../img/photography/4.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Danmark</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Pakistan, @photography.mahrukh on Instagram"><img src="../img/photography/5.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Pakistan</span></a></li><li class="ph"><a href="https://www.instagram.com/photography.mahrukh/" aria-label="Lys, @photography.mahrukh on Instagram"><img src="../img/photography/6.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="#55617a" stroke-width="2.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="#55617a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="#55617a" stroke-width="2.5"/><circle cx="36" cy="20" r="1.8" fill="#e3a12f"/></svg></span><span class="ph-t">Lys</span></a></li></ul>
+</section>
+
+<section id="hobbies" class="about-sec" aria-labelledby="hob-h">
+  <div class="section-title"><h2 id="hob-h">Hobbyer og interesser</h2></div>
+  <ul class="hobbies"><li class="hobby"><div class="hobby-art"><svg viewBox="0 0 260 150" role="img" aria-label="En stiplet skitse af et stykke tøj bliver til en færdig kjole på en buste"><rect width="260" height="150" rx="14" fill="#f4f6f9"/>
+<g fill="none" stroke="#55617a" stroke-width="1.6" stroke-dasharray="4 4"><path d="M38 34c8-6 22-6 30 0l6 16-10 6 4 58H38l4-58-10-6z"/></g>
+<path d="M118 75h26" stroke="#e3a12f" stroke-width="2.5" stroke-linecap="round"/><path d="M138 68l8 7-8 7" fill="none" stroke="#e3a12f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 30c8-6 22-6 30 0l7 18-11 6 6 60h-34l6-60-11-6z" fill="#fff" stroke="#16233f" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M190 30c4 10 26 10 30 0" fill="none" stroke="#16233f" stroke-width="2"/><path d="M205 120v14M196 134h18" stroke="#16233f" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="205" cy="62" r="2" fill="#e3a12f"/><circle cx="205" cy="74" r="2" fill="#e3a12f"/><circle cx="205" cy="86" r="2" fill="#e3a12f"/>
+<text x="53" y="138" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Skitse</text><text x="205" y="148" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit"></text></svg></div><h3>Design og syning af tøj</h3><p>Jeg designer og syr tøj. Det er sin egen form for prototyper: skitsér, prøv pasformen, justér.</p></li><li class="hobby"><div class="hobby-art"><svg viewBox="0 0 260 150" role="img" aria-label="En stiplet rejserute mellem Danmark og Pakistan med stop undervejs"><rect width="260" height="150" rx="14" fill="#f4f6f9"/>
+<path d="M44 92C90 20 170 20 216 70" fill="none" stroke="#16233f" stroke-width="2.2" stroke-dasharray="5 5"/>
+<path d="M120 36l14 5-10 10" fill="none" stroke="#16233f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 127 43)"/>
+<circle cx="44" cy="92" r="7" fill="#16233f"/><circle cx="216" cy="70" r="7" fill="#e3a12f"/>
+<circle cx="150" cy="110" r="4" fill="#cfd6df"/><circle cx="92" cy="118" r="4" fill="#cfd6df"/><circle cx="190" cy="118" r="4" fill="#cfd6df"/>
+<text x="44" y="116" text-anchor="middle" font-size="12" font-weight="600" fill="#16233f" font-family="inherit">Danmark</text>
+<text x="216" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#16233f" font-family="inherit">Pakistan</text>
+<text x="150" y="136" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">og alt derimellem</text></svg></div><h3>Rejser</h3><p>Jeg elsker at se nye steder, og de fleste af mine billeder bliver taget på rejser.</p></li><li class="hobby"><div class="hobby-art"><svg viewBox="0 0 260 150" role="img" aria-label="En gryde og en tallerken med mad"><rect width="260" height="150" rx="14" fill="#f4f6f9"/>
+<path d="M70 44c-6-10 6-14 0-24M88 44c-6-10 6-14 0-24M106 44c-6-10 6-14 0-24" fill="none" stroke="#cfd6df" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 56h76v34a20 20 0 0 1-20 20H70a20 20 0 0 1-20-20z" fill="#fff" stroke="#16233f" stroke-width="2.4"/>
+<path d="M40 60h10M126 60h10" stroke="#16233f" stroke-width="3" stroke-linecap="round"/><path d="M50 56h76" stroke="#e3a12f" stroke-width="5"/>
+<circle cx="190" cy="80" r="34" fill="#fff" stroke="#16233f" stroke-width="2.4"/><circle cx="190" cy="80" r="22" fill="none" stroke="#cfd6df" stroke-width="2"/>
+<circle cx="182" cy="74" r="5" fill="#e3a12f"/><circle cx="198" cy="84" r="4" fill="#16233f" opacity=".7"/><circle cx="186" cy="90" r="3" fill="#e3a12f" opacity=".7"/>
+<text x="88" y="132" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Lav den derhjemme</text><text x="190" y="132" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Smag den der</text></svg></div><h3>Ny mad og madlavning</h3><p>Hvor end jeg kommer, smager jeg den lokale mad, og bagefter prøver jeg at lave den derhjemme.</p></li><li class="hobby"><div class="hobby-art"><svg viewBox="0 0 260 150" role="img" aria-label="En tennisbold og en løberute"><rect width="260" height="150" rx="14" fill="#f4f6f9"/>
+<circle cx="70" cy="66" r="26" fill="#fff" stroke="#16233f" stroke-width="2.4"/><path d="M48 54c14 6 30 6 44 0M48 78c14-6 30-6 44 0" fill="none" stroke="#e3a12f" stroke-width="2"/>
+<path d="M150 104c10-34 26-50 50-58" fill="none" stroke="#16233f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 7"/>
+<circle cx="214" cy="42" r="8" fill="#e3a12f"/>
+<path d="M130 112h100" stroke="#cfd6df" stroke-width="2.4" stroke-linecap="round"/>
+<text x="70" y="118" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Tennis og padel</text><text x="186" y="134" text-anchor="middle" font-size="11" fill="#55617a" font-family="inherit">Løb</text></svg></div><h3>Bevægelse og familie</h3><p>Løb, tennis og padel holder mig i gang, og tid med familien holder mig på jorden.</p></li></ul>
 </section>
 
 </main>
