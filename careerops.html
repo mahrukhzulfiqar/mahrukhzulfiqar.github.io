@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div class="wrap">
@@ -43,6 +43,8 @@
     <div><dt>Status</dt><dd>In use</dd></div>
   </dl>
   <div class="links"><a class="btn primary" href="https://github.com/mahrukhzulfiqar/career-ops-dk">Code and product docs</a></div>
+  <dl class="tldr" aria-label="Summary"><div><dt>Problem</dt><dd>AI job-search tools missed most Danish roles, and the fast ones submit applications and guess answers on your behalf.</dd></div><div><dt>What I built</dt><dd>An agentic pipeline that finds roles on Jobindex, scores them, prepares tailored applications and has a browser agent fill the form, but never press submit.</dd></div><div><dt>Result</dt><dd>13 Danish product roles found instead of 2 in one scan, about $0.26 per filled form, and zero applications sent without a human click.</dd></div></dl>
+
 
   <p>career-ops-dk extends career-ops, an open-source AI job-search system, for the Danish market. It finds roles on Jobindex.dk that the standard setup never sees, triages and scores them, prepares a tailored application for each good fit, and has a browser agent fill the application form. Then it stops. The candidate reads the form and clicks Submit.</p>
   <p>I own the repository and its product direction. I wrote the product case study, the decision log, the success metrics and the roadmap, designed how the AI agents are described and governed, and made the system run on macOS. The first version of the scanner and form filler was built by Talha (talha-zshan on GitHub), and the git history shows who wrote which code.</p>

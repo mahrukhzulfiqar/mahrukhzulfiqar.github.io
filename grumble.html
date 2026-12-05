@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div class="wrap">
@@ -43,6 +43,8 @@
     <div><dt>Status</dt><dd>v0.1, running on real data</dd></div>
   </dl>
   <div class="links"><a class="btn primary" href="img/grumble/dashboard.html">Open the dashboard</a><a class="btn" href="https://github.com/mahrukhzulfiqar/grumble">Code and product docs</a></div>
+  <dl class="tldr" aria-label="Summary"><div><dt>Problem</dt><dd>Product teams have thousands of app reviews but rarely a routine for using them, so the loudest complaint wins.</dd></div><div><dt>What I built</dt><dd>A daily pipeline where Claude tags 1,450 Danish App Store reviews by theme and severity, and SQL ranks the problems into a backlog with user stories.</dd></div><div><dt>Result</dt><dd>A clear first priority for each app, including one no bug tracker would show: MobilePay users' frustration with the name change to Vipps.</dd></div></dl>
+
 
   <p>Grumble reads public App Store reviews for DSB, Rejsekort and MobilePay. Claude tags each review with a theme, a sentiment and a severity, in Danish or English. The results are modelled in DuckDB, and plain SQL ranks the problems by how many unhappy users mention them, how serious they are and whether they are growing. The output is a backlog: a user story, acceptance criteria and real quotes for each problem.</p>
   <p>I chose the apps, defined the questions, designed the data model and the scoring, built the pipeline and tests, and wrote the product docs. It is a solo project.</p>

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=33">
+<link rel="stylesheet" href="../style.css?v=34">
 </head>
 <body>
 <div class="wrap">
@@ -45,6 +45,8 @@
     <div><dt>Status</dt><dd>v0.1, kører på rigtige data</dd></div>
   </dl>
   <div class="links"><a class="btn primary" href="../img/grumble/dashboard.html">Åbn dashboardet (på engelsk)</a><a class="btn" href="https://github.com/mahrukhzulfiqar/grumble">Kode og produktdokumentation</a></div>
+  <dl class="tldr" aria-label="Kort fortalt"><div><dt>Problem</dt><dd>Produktteams har tusindvis af app-anmeldelser, men sjældent en rutine for at bruge dem, så den mest højlydte klage vinder.</dd></div><div><dt>Hvad jeg byggede</dt><dd>En daglig pipeline, hvor Claude mærker 1.450 danske App Store-anmeldelser med tema og alvor, og SQL prioriterer problemerne i en backlog med user stories.</dd></div><div><dt>Resultat</dt><dd>En klar førsteprioritet for hver app, inklusive én ingen fejlliste ville vise: MobilePay-brugernes frustration over navneskiftet til Vipps.</dd></div></dl>
+
 
   <p>Grumble læser offentlige App Store-anmeldelser af DSB, Rejsekort og MobilePay. Claude mærker hver anmeldelse med et tema, en stemning og en alvorsgrad, på dansk eller engelsk. Resultaterne modelleres i DuckDB, og almindelig SQL prioriterer problemerne efter, hvor mange utilfredse brugere der nævner dem, hvor alvorlige de er, og om de vokser. Resultatet er en backlog: en user story, acceptkriterier og ægte citater for hvert problem.</p>
   <p>Jeg valgte apps og spørgsmål, designede datamodellen og pointmodellen, byggede pipelinen og testene og skrev produktdokumentationen. Det er et soloprojekt.</p>

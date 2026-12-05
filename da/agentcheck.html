@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=33">
+<link rel="stylesheet" href="../style.css?v=34">
 </head>
 <body>
 <div class="wrap">
@@ -45,6 +45,8 @@
     <div><dt>Status</dt><dd>v0.1-prototype</dd></div>
   </dl>
   <div class="links"><a class="btn primary" href="../img/agentcheck/sample-card.html">Åbn et eksempel på et autonomikort (på engelsk)</a><a class="btn" href="https://github.com/mahrukhzulfiqar/agent-check">Kode og produktdokumentation</a></div>
+  <dl class="tldr" aria-label="Kort fortalt"><div><dt>Problem</dt><dd>Teams giver AI-agenter frihed ét værktøj ad gangen, som regel uden at tjekke, hvad der sker, når en handling går galt.</dd></div><div><dt>Hvad jeg byggede</dt><dd>Et værktøj, hvor Claude besvarer faktuelle spørgsmål om hver handling, faste regler bestemmer, hvor meget frihed den bør have, og teamet får et autonomikort med løsninger.</dd></div><div><dt>Resultat</dt><dd>85 % præcis enighed med manuelt mærkede handlinger og aldrig mere end ét niveau ved siden af, plus et første tjek mod EU's AI-forordning.</dd></div></dl>
+
 
   <p>Agent Check tager en agents værktøjsliste, altså de handlinger den kan udføre, fx at give refusion, sende e-mails eller udrulle kode, og laver et autonomikort. For hver handling viser kortet, hvad handlingen gør, om den kan fortrydes, hvem den rammer, hvor meget frihed den har i dag, og hvor meget den bør have. De mest risikable huller kommer først, hver med en konkret løsning, plus et første tjek mod EU's AI-forordning.</p>
   <p>Jeg definerede problemet, lavede markedsresearchen, designede niveauerne og reglerne, byggede værktøjet og dets evalueringssæt og skrev produktdokumentationen. Det er et soloprojekt.</p>

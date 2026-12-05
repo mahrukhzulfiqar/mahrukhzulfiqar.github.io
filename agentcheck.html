@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div class="wrap">
@@ -43,6 +43,8 @@
     <div><dt>Status</dt><dd>v0.1 prototype</dd></div>
   </dl>
   <div class="links"><a class="btn primary" href="img/agentcheck/sample-card.html">Open a sample autonomy card</a><a class="btn" href="https://github.com/mahrukhzulfiqar/agent-check">Code and product docs</a></div>
+  <dl class="tldr" aria-label="Summary"><div><dt>Problem</dt><dd>Teams give AI agents freedom one tool at a time, usually without checking what happens when an action goes wrong.</dd></div><div><dt>What I built</dt><dd>A tool where Claude answers factual questions about each action, fixed rules set how much freedom it should have, and the team gets an autonomy card with fixes.</dd></div><div><dt>Result</dt><dd>85% exact agreement with hand-labelled actions and never more than one level off, plus a first check against the EU AI Act.</dd></div></dl>
+
 
   <p>Agent Check takes an agent's tool list, the actions it can take such as issuing refunds, sending emails or deploying code, and produces an autonomy card. For each action it shows what the action does, whether it can be undone, who it reaches, how much freedom it has today and how much it should have. The riskiest gaps come first, each with a concrete fix, plus a first pass against the EU AI Act.</p>
   <p>I defined the problem, did the market research, designed the levels and rules, built the tool and its evaluation set, and wrote the product docs. It is a solo project.</p>
