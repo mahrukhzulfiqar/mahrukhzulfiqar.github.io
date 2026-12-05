@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hvad brokker danskerne sig over? Grumble-case, Mahrukh Zulfiqar</title>
+<meta name="description" content="Grumble-produktcase: en AI-mærket datapipeline, der gør danske app-anmeldelser til en prioriteret produktbacklog.">
+<meta property="og:locale" content="da_DK">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hvad brokker danskerne sig over? Grumble-case, Mahrukh Zulfiqar">
+<meta property="og:description" content="Grumble-produktcase: en AI-mærket datapipeline, der gør danske app-anmeldelser til en prioriteret produktbacklog.">
+<meta property="og:url" content="https://mahrukhzulfiqar.github.io/da/grumble.html">
+<meta property="og:image" content="https://mahrukhzulfiqar.github.io/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://mahrukhzulfiqar.github.io/grumble.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=32">
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+  <a class="home" href="index.html" aria-label="Forside, Mahrukh Zulfiqar" title="Forside"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></a>
+  <nav aria-label="Hovedmenu">
+    <a href="experience.html">Erfaring</a>
+    <a href="projects.html" aria-current="page">Projekter</a>
+    <a href="speaking.html">Oplæg</a>
+    <a href="about.html">Om mig</a>
+    <a class="pill" href="contact.html">Kontakt mig</a>
+    <a class="lang" href="../grumble.html" hreflang="en" lang="en" title="English version">EN</a>
+  </nav>
+</header>
+<main>
+<article class="article cs">
+  <p><a class="back" href="projects.html">Tilbage til projekter</a></p>
+  <p class="meta-line">Grumble, personligt produktcase</p>
+  <h1>Hvad brokker danskerne sig over i deres hverdagsapps?</h1>
+  <p class="sub">En datapipeline med et AI-trin indbygget, der hver morgen gør offentlige app-anmeldelser til en prioriteret backlog med brugernes egne ord som dokumentation.</p>
+  <dl class="cs-meta">
+    <div><dt>Rolle</dt><dd>Product owner og udvikler</dd></div>
+    <div><dt>Periode</dt><dd>November 2026</dd></div>
+    <div><dt>Status</dt><dd>v0.1, kører på rigtige data</dd></div>
+  </dl>
+  <div class="links"><a class="btn primary" href="../img/grumble/dashboard.html">Åbn dashboardet (på engelsk)</a><a class="btn" href="https://github.com/mahrukhzulfiqar/grumble">Kode og produktdokumentation</a></div>
+
+  <p>Grumble læser offentlige App Store-anmeldelser af DSB, Rejsekort og MobilePay. Claude mærker hver anmeldelse med et tema, en stemning og en alvorsgrad, på dansk eller engelsk. Resultaterne modelleres i DuckDB, og almindelig SQL prioriterer problemerne efter, hvor mange utilfredse brugere der nævner dem, hvor alvorlige de er, og om de vokser. Resultatet er en backlog: en user story, acceptkriterier og ægte citater for hvert problem.</p>
+  <p>Jeg valgte apps og spørgsmål, designede datamodellen og pointmodellen, byggede pipelinen og testene og skrev produktdokumentationen. Det er et soloprojekt.</p>
+
+  <figure class="vis">
+    <img src="../img/grumble/findings.svg" alt="De tre største problemer pr. app. DSB: billetter og check-in, betalinger, nedbrud. Rejsekort: billetter og check-in, betalinger, login. MobilePay: navneskiftet til Vipps, betalinger, opdateringer." loading="lazy">
+    <figcaption>De tre største problemer pr. app ud fra 1.450 anmeldelser skrevet mellem januar 2025 og november 2026. Grafen er på engelsk.</figcaption>
+  </figure>
+
+  <div class="stat-strip">
+    <div><strong>1.450</strong><span>offentlige anmeldelser, 82 % på dansk</span></div>
+    <div><strong>584</strong><span>utilfredse anmeldelser (1 eller 2 stjerner) mærket og prioriteret</span></div>
+    <div><strong>0</strong><span>anmeldernavne gemt i den delte historik</span></div>
+  </div>
+
+  <h2>Kontekst og ansvar</h2>
+  <p>Produktteams har tusindvis af offentlige anmeldelser, men sjældent en rutine for at bruge dem. Nogen læser en bunke før et planlægningsmøde, og den mest højlydte anmeldelse vinder diskussionen. Jeg ville vise, hvordan rutinen kunne se ud: egne data, en pipeline der kan gentages, AI hvor sproget kræver forståelse, og en prioritering som en product owner kan forsvare.</p>
+  <p>Jeg valgte tre apps, som de fleste i Danmark bruger hver uge. De har mange anmeldelser, og de fleste er på dansk, hvor standardværktøjer bygget til engelsk har det svært.</p>
+
+  <h2>Problem og spørgsmål</h2>
+  <p>En product owner, der planlægger næste sprint, har brug for tre svar med dokumentation:</p>
+  <ul>
+    <li><strong>Hvad er brugerne utilfredse med,</strong> med deres egne ord?</li>
+    <li><strong>Hvilket problem skal vi løse først,</strong> og hvorfor netop det og ikke det mest højlydte?</li>
+    <li><strong>Bliver det bedre eller værre</strong> siden sidste release?</li>
+  </ul>
+
+  <h2>Muligheder og beslutning</h2>
+  <table>
+    <thead><tr><th>Mulighed</th><th>Hvad den optimerede for</th><th>Beslutning</th></tr></thead>
+    <tbody>
+      <tr><td>Læse anmeldelser i hånden hvert kvartal</td><td>Ingen opsætning, menneskelig vurdering</td><td>Fravalgt. Langsomt, kan ikke gentages og opdager ikke problemer, når de opstår.</td></tr>
+      <tr><td>Bede en sprogmodel opsummere alle anmeldelser</td><td>Den hurtigste vej til et læsbart svar</td><td>Fravalgt. Opsummeringer ændrer sig fra kørsel til kørsel og kan ikke spores tilbage til tal.</td></tr>
+      <tr><td>AI mærker hver anmeldelse, SQL prioriterer problemerne <span class="chosen">Valgt</span></td><td>Forståelse af dansk tekst med en prioritering, alle kan efterprøve</td><td>Valgt. Claude mærker hver anmeldelse ud fra en fast temaliste; prioriteringen er almindelig SQL.</td></tr>
+    </tbody>
+  </table>
+  <p>Princippet er det samme som i Agent Check: AI hvor der kræves vurdering af sprog, faste regler hvor beslutningen skal kunne forklares.</p>
+
+  <h3>Det byggede jeg bevidst ikke</h3>
+  <ul>
+    <li><strong>Et skøn over, hvor mange brugere der er berørt.</strong> Utilfredse brugere skriver flere anmeldelser, så Grumble sammenligner problemerne med hinanden i stedet.</li>
+    <li><strong>Svar på anmeldelser.</strong> Det er et supportværktøj, ikke et prioriteringsværktøj.</li>
+    <li><strong>Frie AI-temaer.</strong> En fast liste gør tallene sammenlignelige fra dag til dag.</li>
+  </ul>
+
+  <h2>Sådan virker det</h2>
+  <figure class="vis">
+    <img src="../img/grumble/architecture.svg" alt="Hent Apple-anmeldelser, rå bronze-data gemt lokalt, silver-rensning uden navne, Claude-mærkning, gold-modeller i DuckDB og en prioriteret backlog." loading="lazy">
+  </figure>
+  <ul>
+    <li><strong>Bronze, silver, gold.</strong> De rå anmeldelser bliver på min egen maskine, fordi de indeholder navne. Silver-laget fjerner forfatterfelter og dubletter og stopper kørslen, hvis mere end 2 % af rækkerne er fejlbehæftede. Seks SQL-modeller i DuckDB bygger fakta, dimensioner og backlog-mart.</li>
+    <li><strong>En historik der vokser.</strong> Apple viser kun de seneste 500 anmeldelser pr. app, så de rensede anmeldelser gemmes i repoet, og hver daglig kørsel tilføjer kun det nye.</li>
+    <li><strong>AI med rækværk.</strong> Claude får anmeldelserne i portioner á 40 via et tvunget værktøjskald ved temperatur 0, og anmeldelserne sendes som data, ikke som instruktioner. Resultaterne caches efter indhold, så hver anmeldelse kun betales én gang. Uden API-nøgle falder den tilbage på en offline søgeordsmodel, og dashboardet viser, hvilken der leverede tallene.</li>
+    <li><strong>Point.</strong> Andelen af appens utilfredse anmeldelser, der nævner problemet, gange en alvorsvægt, gange momentum over de seneste 30 dage.</li>
+  </ul>
+
+  <figure class="vis">
+    <img src="../img/grumble/dashboard.jpg" alt="Grumble-dashboard: anmeldelser, gennemsnitlig vurdering og andel med 1 eller 2 stjerner pr. app, negative anmeldelser pr. tema og den prioriterede backlog med user stories og citater." loading="lazy">
+    <figcaption>Det daglige dashboard. Hvert backlog-punkt har en user story, acceptkriterier og citaterne bag.</figcaption>
+  </figure>
+
+  <h2>Hvad den fandt</h2>
+  <ul>
+    <li><strong>Rejsekort:</strong> check ind og check ud er den klare førsteprioritet. 91 utilfredse anmeldelser nævner det, 28 af dem med høj alvorsgrad, fx bøder eller forkerte priser, og omtalen vokser.</li>
+    <li><strong>DSB:</strong> billetter og betalinger ligger næsten lige. Klager over betaling og login steg begge mellem de seneste to 30-dagesperioder; tallene er små, og det er netop retningen, momentum skal fange tidligt.</li>
+    <li><strong>MobilePay:</strong> den største klage er ikke en fejl. Det er <strong>navneskiftet til Vipps</strong>, i 44 utilfredse anmeldelser. Jeg fandt det kun, fordi 20 % af MobilePay-klagerne endte under "andet", så jeg læste dem. Backlog-punktet handler om at forklare ændringen, ikke om kode.</li>
+  </ul>
+
+  <h2>Afvejninger</h2>
+  <ul>
+    <li><strong>Faste temaer frem for åben opdagelse:</strong> stabile tal, men en ny type klage ligger under "andet", indtil nogen tilføjer den. At holde øje med størrelsen af "andet" er en del af rutinen.</li>
+    <li><strong>Momentum i pointene:</strong> får nye problemer frem tidligt, men små tal flytter det meget, så det har et loft.</li>
+    <li><strong>Ingen anmeldernavne:</strong> dataminimering efter GDPR, til gengæld kan gentagne anmeldere ikke spottes.</li>
+  </ul>
+
+  <h2>Resultat og begrænsninger</h2>
+  <blockquote><p><strong>Hvor god er mærkningen?</strong> Den er ikke målt endnu, og det vil jeg hellere sige ligeud. Søgeordsmodellen blev finjusteret ved at læse de samme anmeldelser, så den smigrer sig selv. Repoet har et ark med 60 anmeldelser til manuel mærkning og et scoringsscript, så søgeordsmodellen og Claude kan sammenlignes med menneskelige vurderinger. Mål: 80 % enighed.</p></blockquote>
+  <p>Andre begrænsninger: kun App Store, endnu ikke Google Play, og ingen udefra har brugt den.</p>
+  <p><strong>Sådan ville jeg måle succes:</strong> om en product owner kan nævne det største problem for sin app på under et minut ud fra dashboardet, og om et nyt problem viser sig i momentum inden for en uge efter, at det opstår.</p>
+
+  <h2>Læring</h2>
+  <p>Den mest nyttige indsigt kom fra den del, værktøjet ikke kunne mærke. Det var ved at beholde en "andet"-kategori og læse den, at Vipps-navneskiftet dukkede op. En pipeline, der skjuler det, den ikke forstår, ville have overset den vigtigste historie for MobilePay.</p>
+  <p>Næste skridt: mærke evalueringssættet, køre Claude-modellen side om side, tilføje Google Play og markere app-releases på tidslinjen.</p>
+
+  <h2>Om dokumentationen</h2>
+  <p class="note-small">Alle tal kommer fra Apples offentlige feed med kundeanmeldelser for Danmark, hentet 28. november 2026, og kan genskabes fra koden. Grumble er ikke tilknyttet DSB, Rejsekort eller MobilePay/Vipps. Alle beslutninger står i <a href="https://github.com/mahrukhzulfiqar/grumble/blob/main/docs/product/decisions.md">beslutningsloggen</a> (på engelsk).</p>
+
+  <h2>Relateret arbejde</h2>
+  <ul class="related">
+    <li><a href="../agentcheck.html">Agent Check: hvor meget frihed skal en AI-agent have? (på engelsk)</a></li>
+    <li><a href="../careerops.html">career-ops-dk: en agentisk jobsøgningspipeline (på engelsk)</a></li>
+  </ul>
+</article>
+</main>
+
+<footer class="site-foot">
+  <p>Mahrukh Zulfiqar, København</p>
+  <p class="foot-icons"><a href="https://www.linkedin.com/in/mahrukhzulfiqar/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="https://github.com/mahrukhzulfiqar" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 1.9 5.5 2.2 5.5 2.2a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4.1 8.6c0 4.6 2.8 5.7 5.5 6a2.8 2.8 0 0 0-.8 2.2V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="contact.html#message" aria-label="Send en besked" title="Send en besked"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></p>
+</footer>
+</div>
+</body>
+</html>

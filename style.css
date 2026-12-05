@@ -493,3 +493,12 @@ li.has-photo > div { cursor: pointer; }
   .about-portrait { order: -1; }
   .about-portrait img { max-width: 220px; margin: 0; }
 }
+
+/* project thumbnails */
+.stories .story > a:has(.thumb) { grid-template-columns: 13rem minmax(0, 1fr) 11rem; align-items: center; }
+.story .thumb { order: -1; }
+.story .thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border-radius: 12px; background: var(--tint); border: 1px solid var(--line); display: block; }
+@media (max-width: 52rem) {
+  .stories .story > a:has(.thumb) { grid-template-columns: 1fr; gap: 1rem; }
+  .story .thumb img { aspect-ratio: 16 / 9; }
+}
