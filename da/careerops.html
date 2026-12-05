@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En agentisk jobsøgningspipeline: career-ops-dk-case, Mahrukh Zulfiqar</title>
+<meta name="description" content="career-ops-dk-produktcase: AI-agenter, der finder, vurderer og forbereder jobansøgninger, mens et menneske altid trykker send.">
+<meta property="og:locale" content="da_DK">
+<meta property="og:type" content="website">
+<meta property="og:title" content="En agentisk jobsøgningspipeline: career-ops-dk-case, Mahrukh Zulfiqar">
+<meta property="og:description" content="career-ops-dk-produktcase: AI-agenter, der finder, vurderer og forbereder jobansøgninger, mens et menneske altid trykker send.">
+<meta property="og:url" content="https://mahrukhzulfiqar.github.io/da/careerops.html">
+<meta property="og:image" content="https://mahrukhzulfiqar.github.io/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://mahrukhzulfiqar.github.io/careerops.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=32">
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+  <a class="home" href="index.html" aria-label="Forside, Mahrukh Zulfiqar" title="Forside"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></a>
+  <nav aria-label="Hovedmenu">
+    <a href="experience.html">Erfaring</a>
+    <a href="projects.html" aria-current="page">Projekter</a>
+    <a href="speaking.html">Oplæg</a>
+    <a href="about.html">Om mig</a>
+    <a class="pill" href="contact.html">Kontakt mig</a>
+    <a class="lang" href="../careerops.html" hreflang="en" lang="en" title="English version">EN</a>
+  </nav>
+</header>
+<main>
+<article class="article cs">
+  <p><a class="back" href="projects.html">Tilbage til projekter</a></p>
+  <p class="meta-line">career-ops-dk, personligt produktcase</p>
+  <h1>En agentisk jobsøgningspipeline</h1>
+  <p class="sub">AI-agenter, der finder, vurderer og forbereder jobansøgninger, designet efter én regel: det trin, der ikke kan fortrydes, forbliver hos et menneske.</p>
+  <dl class="cs-meta">
+    <div><dt>Rolle</dt><dd>Product owner og bidragyder</dd></div>
+    <div><dt>Periode</dt><dd>September til november 2026</dd></div>
+    <div><dt>Status</dt><dd>I brug</dd></div>
+  </dl>
+  <div class="links"><a class="btn primary" href="https://github.com/mahrukhzulfiqar/career-ops-dk">Kode og produktdokumentation</a></div>
+
+  <p>career-ops-dk udvider career-ops, et open source-system til AI-drevet jobsøgning, til det danske marked. Det finder stillinger på Jobindex.dk, som standardopsætningen aldrig ser, sorterer og vurderer dem, forbereder en målrettet ansøgning til hver god match og lader en browseragent udfylde ansøgningsformularen. Så stopper det. Kandidaten læser formularen og trykker selv på Send.</p>
+  <p>Jeg ejer repoet og produktretningen. Jeg skrev produktcasen, beslutningsloggen, succesmålene og roadmappen, designede hvordan AI-agenterne beskrives og styres, og fik systemet til at køre på macOS. Den første version af scanneren og formularudfylderen blev bygget af Talha (talha-zshan på GitHub), og git-historikken viser, hvem der skrev hvilken kode.</p>
+
+  <figure class="vis">
+    <img src="../img/careerops/pipeline.svg" alt="Pipeline: find med kode, sortér og vurdér med AI, forbered med kode, udfyld med en afgrænset browseragent, og du sender." loading="lazy">
+    <figcaption>Illustrationerne på siden er på engelsk.</figcaption>
+  </figure>
+
+  <div class="stat-strip">
+    <div><strong>13 mod 2</strong><span>danske produktstillinger fundet på Jobindex mod ti virksomheders jobsider, i én scanning</span></div>
+    <div><strong>ca. 0,26 $</strong><span>modelomkostning for at udfylde én ansøgningsformular</span></div>
+    <div><strong>0</strong><span>ansøgninger agenten kan sende uden et menneskeligt klik</span></div>
+  </div>
+
+  <h2>Kontekst og ansvar</h2>
+  <p>Jeg bruger pipelinen til min egen jobsøgning i Danmark, så jeg er også dens første bruger. Det gjorde indsatsen konkret: hver ansøgning, den rører, går til en rigtig arbejdsgiver med mit navn på.</p>
+  <p>Spørgsmålet bag produktet er det samme, jeg underviser i på min Autonomy Ladder-workshop: hvor meget frihed skal en AI-agent have? Her skulle svaret være konkret, trin for trin, fordi en fejl i en ansøgning ikke kan kaldes tilbage.</p>
+
+  <h2>Problem og dokumentation</h2>
+  <p>To huller gjorde en AI-drevet jobsøgning i Danmark dårligere, end den behøvede at være.</p>
+  <ul>
+    <li><strong>Søgningen overså de fleste danske stillinger.</strong> I én scanning gav de ti opsatte virksomhedssider 2 danske produktstillinger. Jobindex.dk gav 13, inklusive store virksomheder og den offentlige sektor (banker, regioner, KOMBIT), som ingen virksomhedsside nåede.</li>
+    <li><strong>Det var langsomt at søge, og de hurtige løsninger var usikre.</strong> Hver ansøgning betyder, at de samme oplysninger skal tastes igen. Auto-apply-værktøjer løser det ved at sende for dig og gætte på det, de ikke ved, herunder arbejdstilladelse og løn. Et populært open source-eksempel beder agenten om at gætte bedst muligt, selv på juridiske erklæringer.</li>
+  </ul>
+  <figure class="vis">
+    <img src="../img/careerops/sources.svg" alt="Danske produktstillinger fundet i én scanning: 13 på Jobindex.dk, 2 på ti virksomheders jobsider." loading="lazy">
+  </figure>
+  <p>Den værste fejl er ikke en langsom ansøgning, men en forkert: en ansøgning skrevet til én arbejdsgiver, der lander i en anden arbejdsgivers formular. Den er synlig, kan ikke tages tilbage og virker sjusket.</p>
+
+  <h2>Muligheder og beslutning</h2>
+  <table>
+    <thead><tr><th>Mulighed</th><th>Hvad den optimerede for</th><th>Beslutning</th></tr></thead>
+    <tbody>
+      <tr><td>Auto-apply: agenten udfylder og sender</td><td>Flest ansøgninger for mindst indsats</td><td>Fravalgt. Ansøgninger kan ikke kaldes tilbage, og browseragenter er ikke pålidelige over lange forløb.</td></tr>
+      <tr><td>Fortsætte med at udfylde formularer i hånden</td><td>Fuld kontrol, ingen ny risiko</td><td>Fravalgt. Det bevarer den langsomste og mindst værdifulde del af søgningen.</td></tr>
+      <tr><td>Agenten udfylder, et menneske sender <span class="chosen">Valgt</span></td><td>At fjerne tastearbejdet, ikke vurderingen</td><td>Valgt. Send-handlingen er blokeret i koden, og formularen efterlades åben i en browserfane til gennemsyn.</td></tr>
+    </tbody>
+  </table>
+  <p>En regel i en prompt kan ignoreres af en model. En handling, agenten ikke har, kan ikke bruges. Derfor er klik-handlingen erstattet af en beskyttet version, der afviser knapper som submit, send og apply på engelsk og dansk, og navigationen er begrænset til opslagets eget website.</p>
+  <figure class="vis">
+    <img src="../img/careerops/submit.svg" alt="Eksempelformular udfyldt af agenten ud fra profilen, løn efterladt som et ubesvaret spørgsmål, Send låst for agenten, med fire rækværk listet." loading="lazy">
+    <figcaption>Illustration med testdata. Den rigtige kørsel efterlader formularen åben i en browserfane til gennemsyn.</figcaption>
+  </figure>
+
+  <h3>Det byggede vi bevidst ikke</h3>
+  <ul>
+    <li><strong>Automatisk afsendelse,</strong> heller ikke som valgmulighed.</li>
+    <li><strong>Gættede svar.</strong> Spørgsmål om arbejdstilladelse, sponsorering, løn og diversitet besvares ud fra profilen eller slet ikke.</li>
+    <li><strong>En fork af career-ops.</strong> De danske tilføjelser installeres ovenpå, så opdateringer fra originalen fortsat virker.</li>
+  </ul>
+
+  <h2>Design af agentisk AI</h2>
+  <p>Pipelinen bruger AI fire steder, og hvert sted får kun så meget frihed, som dets fejl kan tåle.</p>
+  <figure class="vis">
+    <img src="../img/careerops/autonomy.svg" alt="Autonomistige: sortering kan kun læse, samtalen foreslår, browseragenten handler inden for hegn, vurderingen kører uden opsyn som en dokumenteret undtagelse, og intet har fuld autonomi." loading="lazy">
+  </figure>
+  <table>
+    <thead><tr><th>Trin</th><th>Frihed</th><th>Rækværk</th></tr></thead>
+    <tbody>
+      <tr><td>Samtale med agentens kommandolinje</td><td>Arbejder med kandidaten, tur for tur</td><td>Indlæser kun de detaljerede regler, når et spørgsmål kræver dem</td></tr>
+      <tr><td>Sortering</td><td>Læse tre filer, skrive én</td><td>Kan ikke åbne links eller starte andre agenter; ukendte fakta havner under "måske" med begrundelsen</td></tr>
+      <tr><td>Vurdering</td><td>Kører uden opsyn</td><td>Den ene accepterede undtagelse: den oprindelige kørsel springer tilladelsestjek over. Dokumenteret, og at indsnævre det er på roadmappen</td></tr>
+      <tr><td>Udfyldning af formularer</td><td>Handler på et live website</td><td>Ingen JavaScript- eller filhandlinger ud over upload af CV; send blokeret; kun eget website; stopper ved ukendte spørgsmål og captchaer</td></tr>
+    </tbody>
+  </table>
+  <p>Jobopslag skrives af tredjeparter og kan indeholde tekst, der ligner instruktioner. Alle prompts behandler dem som utroværdige data, og intet i et opslag kan udvide, hvad en agent må læse eller skrive.</p>
+
+  <h2>Afvejninger</h2>
+  <ul>
+    <li><strong>Et menneske gennemgår hver formular:</strong> langsommere end auto-apply, men intet sendes, som kandidaten ikke har læst.</li>
+    <li><strong>Ukendte spørgsmål stopper kørslen:</strong> flere kørsler slutter tidligt, indtil profilen er komplet, men intet bliver opfundet.</li>
+    <li><strong>Pointgrænsen angives ved hver kørsel:</strong> ét argument mere, men at udvide feltet er altid et bevidst valg.</li>
+    <li><strong>Billig sortering ud fra titel og sted alene:</strong> en god stilling med en usædvanlig titel kan blive sprunget over, men de fleste irrelevante stillinger koster næsten intet at sortere fra.</li>
+    <li><strong>Ingen persondata i repoet:</strong> projektet kan deles, men der er som standard ingen ekstern backup af søgningen.</li>
+  </ul>
+
+  <h2>Udførelse</h2>
+  <p>Pipelinen kører med én kommando: scan, tjek at opslaget stadig er aktivt, sortér, vurdér, opdatér oversigten og tjek dens integritet. For hver stilling over pointgrænsen eksporterer den en selvstændig mappe med det målrettede CV, ansøgningen, fakta og en checksum for hver fil. Formularudfylderen læser kun den mappe.</p>
+  <p>Før noget uploades, tjekker udfylderen, at ansøgningen nævner den rigtige virksomhed. En checksum beviser, at en fil er intakt; kun dette beviser, at det er den rigtige fil. En gratis prøvekørsel tjekker checksums, ansøgninger og om opslaget stadig er aktivt, før en browser åbnes eller der bruges penge.</p>
+
+  <h2>Resultat og begrænsninger</h2>
+  <blockquote><p><strong>Målt før der blev bygget.</strong> En test, der kun læste, mod et rigtigt opslag satte prisen pr. formular til ca. 0,26 $, før køen og kørslen blev bygget.</p></blockquote>
+  <blockquote><p><strong>En genvej, der fejlede i stilhed.</strong> Da tilføjelserne blev installeret som symlinks, mistede scanningen stille og roligt Jobindex som kilde, og pipelinen rapporterede 0 ventende stillinger. Det blev ændret tilbage til almindelige kopier samme dag, for at miste job uden at vide det er værre end et nedbrud.</p></blockquote>
+  <p>Begrænsningerne er også klare. Send-blokeringen genkender knappernes tekst, så en mærkeligt navngivet knap kan slippe igennem; den menneskelige gennemgang er den egentlige garanti, og næste skridt er at blokere afsendelsen på netværksniveau. Formularer fra Lever og Workday ender ofte som stop frem for udfyldning.</p>
+  <p><strong>Sådan måles succes:</strong> samtaler pr. sendt ansøgning, ikke ansøgninger pr. uge. De rækværk, der skal blive ved nul, er afsendelser uden et menneskeligt klik, gættede svar, filer sendt til den forkerte arbejdsgiver og dobbeltansøgninger.</p>
+
+  <h2>Læring</h2>
+  <p>Det nyttige spørgsmål om en AI-agent er ikke, om den kan løse en opgave, men hvad der sker, når den tager fejl. At besvare det trin for trin afgjorde næsten alt her: hvor en model skal bruges, hvor almindelig kode er bedre, og hvilket enkelt trin der skal forblive menneskeligt.</p>
+
+  <h2>Om dokumentationen</h2>
+  <p class="note-small">Sammenligningen af 13 mod 2 stillinger stammer fra én scanning, og prisen pr. ansøgning fra de første testkørsler. Resultatdata (samtaler pr. ansøgning) registreres endnu ikke; det er på roadmappen. Hele begrundelsen står i <a href="https://github.com/mahrukhzulfiqar/career-ops-dk/blob/main/product/decision-log.md">beslutningsloggen</a> (på engelsk).</p>
+
+  <h2>Relateret arbejde</h2>
+  <ul class="related">
+    <li><a href="workshops.html">The Autonomy Ladder: en workshop om, hvor meget frihed en AI-agent skal have</a></li>
+    <li><a href="agentcheck.html">Agent Check: hvor meget frihed skal en AI-agent have?</a></li>
+  </ul>
+</article>
+</main>
+
+
+<footer class="site-foot">
+  <p>Mahrukh Zulfiqar, København</p>
+  <p class="foot-icons"><a href="https://www.linkedin.com/in/mahrukhzulfiqar/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="https://github.com/mahrukhzulfiqar" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 1.9 5.5 2.2 5.5 2.2a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4.1 8.6c0 4.6 2.8 5.7 5.5 6a2.8 2.8 0 0 0-.8 2.2V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="contact.html#message" aria-label="Send en besked" title="Send en besked"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></p>
+</footer>
+</div>
+</body>
+</html>
