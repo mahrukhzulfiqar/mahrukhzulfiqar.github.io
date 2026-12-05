@@ -483,3 +483,13 @@ li.has-photo > div { cursor: pointer; }
   .stats li + li { border-left: 0; border-top: 1px solid var(--line); }
   .stats a, .stats li:first-child a { padding: 1rem 0; }
 }
+
+/* about story */
+.about-story { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; align-items: start; padding: 0.5rem 0 2.5rem; }
+.about-story-text p { margin: 0 0 1.1rem; font-size: 1.1rem; color: #2c3a55; max-width: var(--measure); }
+.about-portrait img { width: 100%; max-width: 340px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; display: block; margin-left: auto; }
+@media (max-width: 52rem) {
+  .about-story { grid-template-columns: 1fr; gap: 1.5rem; }
+  .about-portrait { order: -1; }
+  .about-portrait img { max-width: 220px; margin: 0; }
+}
