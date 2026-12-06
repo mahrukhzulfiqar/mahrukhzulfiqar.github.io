@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hvad brokker danskerne sig over? Grumble-case, Mahrukh Zulfiqar</title>
-<meta name="description" content="Grumble-produktcase: en AI-mærket datapipeline, der gør danske app-anmeldelser til en prioriteret produktbacklog.">
+<meta name="description" content="Grumble-produktcase: en datapipeline med AI, der gør danske app-anmeldelser til en prioriteret produktbacklog.">
 <meta property="og:locale" content="da_DK">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hvad brokker danskerne sig over? Grumble-case, Mahrukh Zulfiqar">
-<meta property="og:description" content="Grumble-produktcase: en AI-mærket datapipeline, der gør danske app-anmeldelser til en prioriteret produktbacklog.">
+<meta property="og:description" content="Grumble-produktcase: en datapipeline med AI, der gør danske app-anmeldelser til en prioriteret produktbacklog.">
 <meta property="og:url" content="https://mahrukhzulfiqar.github.io/da/grumble.html">
 <meta property="og:image" content="https://mahrukhzulfiqar.github.io/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -45,10 +45,10 @@
     <div><dt>Status</dt><dd>v0.1, kører på rigtige data</dd></div>
   </dl>
   <div class="links"><a class="btn primary" href="../img/grumble/dashboard.html">Åbn dashboardet (på engelsk)</a><a class="btn" href="https://github.com/mahrukhzulfiqar/grumble">Kode og produktdokumentation</a></div>
-  <dl class="tldr" aria-label="Kort fortalt"><div><dt>Problem</dt><dd>Produktteams har tusindvis af app-anmeldelser, men sjældent en rutine for at bruge dem, så den mest højlydte klage vinder.</dd></div><div><dt>Hvad jeg byggede</dt><dd>En daglig pipeline, hvor Claude mærker 1.450 danske App Store-anmeldelser med tema og alvor, og SQL prioriterer problemerne i en backlog med user stories.</dd></div><div><dt>Resultat</dt><dd>En klar førsteprioritet for hver app, inklusive én ingen fejlliste ville vise: MobilePay-brugernes frustration over navneskiftet til Vipps.</dd></div></dl>
+  <dl class="tldr" aria-label="Kort fortalt"><div><dt>Problem</dt><dd>Produktteams har tusindvis af app-anmeldelser, men sjældent en rutine for at bruge dem, så den mest højlydte klage vinder.</dd></div><div><dt>Hvad jeg byggede</dt><dd>En daglig pipeline, hvor Claude sorterer 1.450 danske App Store-anmeldelser efter emne og alvor, og SQL prioriterer problemerne i en backlog med user stories.</dd></div><div><dt>Resultat</dt><dd>En klar førsteprioritet for hver app, inklusive én ingen fejlliste ville vise: MobilePay-brugernes frustration over navneskiftet til Vipps.</dd></div></dl>
 
 
-  <p>Grumble læser offentlige App Store-anmeldelser af DSB, Rejsekort og MobilePay. Claude mærker hver anmeldelse med et tema, en stemning og en alvorsgrad, på dansk eller engelsk. Resultaterne modelleres i DuckDB, og almindelig SQL prioriterer problemerne efter, hvor mange utilfredse brugere der nævner dem, hvor alvorlige de er, og om de vokser. Resultatet er en backlog: en user story, acceptkriterier og ægte citater for hvert problem.</p>
+  <p>Grumble læser offentlige App Store-anmeldelser af DSB, Rejsekort og MobilePay. Claude sorterer hver anmeldelse efter emne, stemning og alvor, uanset om den er skrevet på dansk eller engelsk. Resultaterne modelleres i DuckDB, og almindelig SQL prioriterer problemerne efter, hvor mange utilfredse brugere der nævner dem, hvor alvorlige de er, og om de vokser. Resultatet er en backlog: en user story, acceptkriterier og ægte citater for hvert problem.</p>
   <p>Jeg valgte apps og spørgsmål, designede datamodellen og pointmodellen, byggede pipelinen og testene og skrev produktdokumentationen. Det er et soloprojekt.</p>
 
   <figure class="vis">
@@ -58,7 +58,7 @@
 
   <div class="stat-strip">
     <div><strong>1.450</strong><span>offentlige anmeldelser, 82 % på dansk</span></div>
-    <div><strong>584</strong><span>utilfredse anmeldelser (1 eller 2 stjerner) mærket og prioriteret</span></div>
+    <div><strong>584</strong><span>utilfredse anmeldelser (1 eller 2 stjerner) sorteret og prioriteret</span></div>
     <div><strong>0</strong><span>anmeldernavne gemt i den delte historik</span></div>
   </div>
 
@@ -80,7 +80,7 @@
     <tbody>
       <tr><td>Læse anmeldelser i hånden hvert kvartal</td><td>Ingen opsætning, menneskelig vurdering</td><td>Fravalgt. Langsomt, kan ikke gentages og opdager ikke problemer, når de opstår.</td></tr>
       <tr><td>Bede en sprogmodel opsummere alle anmeldelser</td><td>Den hurtigste vej til et læsbart svar</td><td>Fravalgt. Opsummeringer ændrer sig fra kørsel til kørsel og kan ikke spores tilbage til tal.</td></tr>
-      <tr><td>AI mærker hver anmeldelse, SQL prioriterer problemerne <span class="chosen">Valgt</span></td><td>Forståelse af dansk tekst med en prioritering, alle kan efterprøve</td><td>Valgt. Claude mærker hver anmeldelse ud fra en fast temaliste; prioriteringen er almindelig SQL.</td></tr>
+      <tr><td>AI sorterer hver anmeldelse, SQL prioriterer problemerne <span class="chosen">Valgt</span></td><td>Forståelse af dansk tekst med en prioritering, alle kan efterprøve</td><td>Valgt. Claude placerer hver anmeldelse i et emne fra en fast liste; selve prioriteringen er almindelig SQL.</td></tr>
     </tbody>
   </table>
   <p>Princippet er det samme som i Agent Check: AI hvor der kræves vurdering af sprog, faste regler hvor beslutningen skal kunne forklares.</p>
@@ -94,13 +94,13 @@
 
   <h2>Sådan virker det</h2>
   <figure class="vis">
-    <img src="../img/grumble/architecture.svg" alt="Hent Apple-anmeldelser, rå bronze-data gemt lokalt, silver-rensning uden navne, Claude-mærkning, gold-modeller i DuckDB og en prioriteret backlog." loading="lazy">
+    <img src="../img/grumble/architecture.svg" alt="Hent Apple-anmeldelser, rå bronze-data gemt lokalt, silver-rensning uden navne, Claude-kategorisering, gold-modeller i DuckDB og en prioriteret backlog." loading="lazy">
   </figure>
   <ul>
     <li><strong>Bronze, silver, gold.</strong> De rå anmeldelser bliver på min egen maskine, fordi de indeholder navne. Silver-laget fjerner forfatterfelter og dubletter og stopper kørslen, hvis mere end 2 % af rækkerne er fejlbehæftede. Seks SQL-modeller i DuckDB bygger fakta, dimensioner og backlog-mart.</li>
     <li><strong>En historik der vokser.</strong> Apple viser kun de seneste 500 anmeldelser pr. app, så de rensede anmeldelser gemmes i repoet, og hver daglig kørsel tilføjer kun det nye.</li>
-    <li><strong>AI med rækværk.</strong> Claude får anmeldelserne i portioner á 40 via et tvunget værktøjskald ved temperatur 0, og anmeldelserne sendes som data, ikke som instruktioner. Resultaterne caches efter indhold, så hver anmeldelse kun betales én gang. Uden API-nøgle falder den tilbage på en offline søgeordsmodel, og dashboardet viser, hvilken der leverede tallene.</li>
-    <li><strong>Point.</strong> Andelen af appens utilfredse anmeldelser, der nævner problemet, gange en alvorsvægt, gange momentum over de seneste 30 dage.</li>
+    <li><strong>AI med sikkerhedsforanstaltninger.</strong> Claude får anmeldelserne i portioner á 40 via et tvunget værktøjskald ved temperatur 0, og anmeldelserne sendes som data, ikke som instruktioner. Resultaterne caches efter indhold, så hver anmeldelse kun betales én gang. Uden API-nøgle falder den tilbage på en offline søgeordsmodel, og dashboardet viser, hvilken der leverede tallene.</li>
+    <li><strong>Prioritering.</strong> Andelen af appens utilfredse anmeldelser, der nævner problemet, gange en alvorsvægt, gange momentum over de seneste 30 dage.</li>
   </ul>
 
   <figure class="vis">
@@ -123,13 +123,13 @@
   </ul>
 
   <h2>Resultat og begrænsninger</h2>
-  <blockquote><p><strong>Hvor god er mærkningen?</strong> Den er ikke målt endnu, og det vil jeg hellere sige ligeud. Søgeordsmodellen blev finjusteret ved at læse de samme anmeldelser, så den smigrer sig selv. Repoet har et ark med 60 anmeldelser til manuel mærkning og et scoringsscript, så søgeordsmodellen og Claude kan sammenlignes med menneskelige vurderinger. Mål: 80 % enighed.</p></blockquote>
+  <blockquote><p><strong>Hvor præcis er kategoriseringen?</strong> Den er ikke målt endnu, og det vil jeg hellere sige ligeud. Søgeordsmodellen blev finjusteret ved at læse de samme anmeldelser, så den smigrer sig selv. Repoet har et ark med 60 anmeldelser, der skal vurderes manuelt, og et scoringsscript, så søgeordsmodellen og Claude kan sammenlignes med menneskelige vurderinger. Mål: 80 % enighed.</p></blockquote>
   <p>Andre begrænsninger: kun App Store, endnu ikke Google Play, og ingen udefra har brugt den.</p>
   <p><strong>Sådan ville jeg måle succes:</strong> om en product owner kan nævne det største problem for sin app på under et minut ud fra dashboardet, og om et nyt problem viser sig i momentum inden for en uge efter, at det opstår.</p>
 
   <h2>Læring</h2>
-  <p>Den mest nyttige indsigt kom fra den del, værktøjet ikke kunne mærke. Det var ved at beholde en "andet"-kategori og læse den, at Vipps-navneskiftet dukkede op. En pipeline, der skjuler det, den ikke forstår, ville have overset den vigtigste historie for MobilePay.</p>
-  <p>Næste skridt: mærke evalueringssættet, køre Claude-modellen side om side, tilføje Google Play og markere app-releases på tidslinjen.</p>
+  <p>Den mest nyttige indsigt kom fra den del, værktøjet ikke kunne placere. Det var ved at beholde en "andet"-kategori og læse den, at Vipps-navneskiftet dukkede op. En pipeline, der skjuler det, den ikke forstår, ville have overset den vigtigste historie for MobilePay.</p>
+  <p>Næste skridt: vurdere evalueringssættet manuelt, køre Claude-modellen side om side, tilføje Google Play og markere app-releases på tidslinjen.</p>
 
   <h2>Om dokumentationen</h2>
   <p class="note-small">Alle tal kommer fra Apples offentlige feed med kundeanmeldelser for Danmark, hentet 28. november 2026, og kan genskabes fra koden. Grumble er ikke tilknyttet DSB, Rejsekort eller MobilePay/Vipps. Alle beslutninger står i <a href="https://github.com/mahrukhzulfiqar/grumble/blob/main/docs/product/decisions.md">beslutningsloggen</a> (på engelsk).</p>

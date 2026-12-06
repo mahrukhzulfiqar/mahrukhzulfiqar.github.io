@@ -88,7 +88,7 @@
   </table>
   <p>En regel i en prompt kan ignoreres af en model. En handling, agenten ikke har, kan ikke bruges. Derfor er klik-handlingen erstattet af en beskyttet version, der afviser knapper som submit, send og apply på engelsk og dansk, og navigationen er begrænset til opslagets eget website.</p>
   <figure class="vis">
-    <img src="../img/careerops/submit.svg" alt="Eksempelformular udfyldt af agenten ud fra profilen, løn efterladt som et ubesvaret spørgsmål, Send låst for agenten, med fire rækværk listet." loading="lazy">
+    <img src="../img/careerops/submit.svg" alt="Eksempelformular udfyldt af agenten ud fra profilen, løn efterladt som et ubesvaret spørgsmål, Send låst for agenten, med fire guardrails listet." loading="lazy">
     <figcaption>Illustration med testdata. Den rigtige kørsel efterlader formularen åben i en browserfane til gennemsyn.</figcaption>
   </figure>
 
@@ -105,7 +105,7 @@
     <img src="../img/careerops/autonomy.svg" alt="Autonomistige: sortering kan kun læse, samtalen foreslår, browseragenten handler inden for hegn, vurderingen kører uden opsyn som en dokumenteret undtagelse, og intet har fuld autonomi." loading="lazy">
   </figure>
   <table>
-    <thead><tr><th>Trin</th><th>Frihed</th><th>Rækværk</th></tr></thead>
+    <thead><tr><th>Trin</th><th>Frihed</th><th>Guardrails</th></tr></thead>
     <tbody>
       <tr><td>Samtale med agentens kommandolinje</td><td>Arbejder med kandidaten, tur for tur</td><td>Indlæser kun de detaljerede regler, når et spørgsmål kræver dem</td></tr>
       <tr><td>Sortering</td><td>Læse tre filer, skrive én</td><td>Kan ikke åbne links eller starte andre agenter; ukendte fakta havner under "måske" med begrundelsen</td></tr>
@@ -132,7 +132,7 @@
   <blockquote><p><strong>Målt før der blev bygget.</strong> En test, der kun læste, mod et rigtigt opslag satte prisen pr. formular til ca. 0,26 $, før køen og kørslen blev bygget.</p></blockquote>
   <blockquote><p><strong>En genvej, der fejlede i stilhed.</strong> Da tilføjelserne blev installeret som symlinks, mistede scanningen stille og roligt Jobindex som kilde, og pipelinen rapporterede 0 ventende stillinger. Det blev ændret tilbage til almindelige kopier samme dag, for at miste job uden at vide det er værre end et nedbrud.</p></blockquote>
   <p>Begrænsningerne er også klare. Send-blokeringen genkender knappernes tekst, så en mærkeligt navngivet knap kan slippe igennem; den menneskelige gennemgang er den egentlige garanti, og næste skridt er at blokere afsendelsen på netværksniveau. Formularer fra Lever og Workday ender ofte som stop frem for udfyldning.</p>
-  <p><strong>Sådan måles succes:</strong> samtaler pr. sendt ansøgning, ikke ansøgninger pr. uge. De rækværk, der skal blive ved nul, er afsendelser uden et menneskeligt klik, gættede svar, filer sendt til den forkerte arbejdsgiver og dobbeltansøgninger.</p>
+  <p><strong>Sådan måles succes:</strong> samtaler pr. sendt ansøgning, ikke ansøgninger pr. uge. De tal, der altid skal være nul, er afsendelser uden et menneskeligt klik, gættede svar, filer sendt til den forkerte arbejdsgiver og dobbeltansøgninger.</p>
 
   <h2>Læring</h2>
   <p>Det nyttige spørgsmål om en AI-agent er ikke, om den kan løse en opgave, men hvad der sker, når den tager fejl. At besvare det trin for trin afgjorde næsten alt her: hvor en model skal bruges, hvor almindelig kode er bedre, og hvilket enkelt trin der skal forblive menneskeligt.</p>

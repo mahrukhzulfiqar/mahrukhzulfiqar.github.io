@@ -45,7 +45,7 @@
     <div><dt>Status</dt><dd>v0.1-prototype</dd></div>
   </dl>
   <div class="links"><a class="btn primary" href="../img/agentcheck/sample-card.html">Åbn et eksempel på et autonomikort (på engelsk)</a><a class="btn" href="https://github.com/mahrukhzulfiqar/agent-check">Kode og produktdokumentation</a></div>
-  <dl class="tldr" aria-label="Kort fortalt"><div><dt>Problem</dt><dd>Teams giver AI-agenter frihed ét værktøj ad gangen, som regel uden at tjekke, hvad der sker, når en handling går galt.</dd></div><div><dt>Hvad jeg byggede</dt><dd>Et værktøj, hvor Claude besvarer faktuelle spørgsmål om hver handling, faste regler bestemmer, hvor meget frihed den bør have, og teamet får et autonomikort med løsninger.</dd></div><div><dt>Resultat</dt><dd>85 % præcis enighed med manuelt mærkede handlinger og aldrig mere end ét niveau ved siden af, plus et første tjek mod EU's AI-forordning.</dd></div></dl>
+  <dl class="tldr" aria-label="Kort fortalt"><div><dt>Problem</dt><dd>Teams giver AI-agenter frihed ét værktøj ad gangen, som regel uden at tjekke, hvad der sker, når en handling går galt.</dd></div><div><dt>Hvad jeg byggede</dt><dd>Et værktøj, hvor Claude besvarer faktuelle spørgsmål om hver handling, faste regler bestemmer, hvor meget frihed den bør have, og teamet får et autonomikort med løsninger.</dd></div><div><dt>Resultat</dt><dd>85 % præcis enighed med manuelt vurderede handlinger og aldrig mere end ét niveau ved siden af, plus et første tjek mod EU's AI-forordning.</dd></div></dl>
 
 
   <p>Agent Check tager en agents værktøjsliste, altså de handlinger den kan udføre, fx at give refusion, sende e-mails eller udrulle kode, og laver et autonomikort. For hver handling viser kortet, hvad handlingen gør, om den kan fortrydes, hvem den rammer, hvor meget frihed den har i dag, og hvor meget den bør have. De mest risikable huller kommer først, hver med en konkret løsning, plus et første tjek mod EU's AI-forordning.</p>
@@ -58,8 +58,8 @@
 
   <div class="stat-strip">
     <div><strong>5 agenter</strong><span>tjekket indtil videre, inklusive min egen career-ops-dk</span></div>
-    <div><strong>85 %</strong><span>præcis enighed med manuelt mærkede handlinger, offline-basismodel</span></div>
-    <div><strong>100 %</strong><span>af anbefalingerne inden for ét niveau af mærkningen</span></div>
+    <div><strong>85 %</strong><span>præcis enighed med manuelt vurderede handlinger, offline-basismodel</span></div>
+    <div><strong>100 %</strong><span>af anbefalingerne inden for ét niveau af de manuelle vurderinger</span></div>
   </div>
 
   <h2>Kontekst og ansvar</h2>
@@ -68,7 +68,7 @@
   <h2>Problem og dokumentation</h2>
   <p>Agenter er allerede i produktion, og kontrollerne kommer bagefter. Desk researchen pegede samme vej fra flere sider:</p>
   <ul>
-    <li><strong>Autonomien er allerede givet.</strong> I en undersøgelse fra 2026 kører 59,5 % af virksomhedsledere agenter autonomt i produktion, og 83 % vurderer stærkere rækværk som mindst lige så vigtige som klogere modeller.</li>
+    <li><strong>Autonomien er allerede givet.</strong> I en undersøgelse fra 2026 kører 59,5 % af virksomhedsledere agenter autonomt i produktion, og 83 % mener, at bedre guardrails er mindst lige så vigtige som klogere modeller.</li>
     <li><strong>Testene fanger det ikke.</strong> Halvdelen af virksomhederne i en undersøgelse fra juni 2026 havde lanceret en agent, der bestod interne evalueringer og alligevel forårsagede en fejl over for kunder.</li>
     <li><strong>Rammeværkerne er papirer.</strong> Forskere og Cloud Security Alliance har foreslået autonominiveauer, men jeg fandt intet, et team kan køre mod sin egen agent på få minutter.</li>
     <li><strong>Der er en deadline.</strong> Siden 2. august 2026 kræver EU's AI-forordning, at folk får at vide, når de taler med en AI-agent.</li>
@@ -120,13 +120,13 @@
       <tr><td>career-ops-dk formularudfylder</td><td>100 %</td><td>Alle handlinger begrænset, afsendelse blokeret.</td></tr>
     </tbody>
   </table>
-  <blockquote><p><strong>Hvor god er den?</strong> Mod 26 manuelt mærkede handlinger er offline-vurderingen præcis enig i 22 (85 %) og aldrig mere end ét niveau ved siden af. I tre tilfælde anbefaler den mere frihed end mærkningen, alle fordi den overså, at handlingen påvirker en kunde. Det hul er Claude-vurderingen til for.</p></blockquote>
-  <p>Begrænsningerne er klare. Jeg skrev både mærkningen og reglerne, så scoren er optimistisk, indtil en anden mærker sættet. Ingen udefra har brugt værktøjet endnu. Begge dele står først på roadmappen.</p>
-  <p><strong>Sådan ville jeg måle succes:</strong> andelen af kort, hvorefter et team ændrer mindst én tilladelse eller ét rækværk. Et kort, der ikke ændrer noget, var ikke nyttigt.</p>
+  <blockquote><p><strong>Hvor god er den?</strong> Mod 26 manuelt vurderede handlinger er offline-vurderingen præcis enig i 22 (85 %) og aldrig mere end ét niveau ved siden af. I tre tilfælde anbefaler den mere frihed end de manuelle vurderinger, alle fordi den overså, at handlingen påvirker en kunde. Det hul er Claude-vurderingen til for.</p></blockquote>
+  <p>Begrænsningerne er klare. Jeg lavede både de manuelle vurderinger og reglerne, så tallet er optimistisk, indtil en anden har vurderet sættet. Ingen udefra har brugt værktøjet endnu. Begge dele står først på roadmappen.</p>
+  <p><strong>Sådan ville jeg måle succes:</strong> andelen af kort, hvorefter et team ændrer mindst én tilladelse eller guardrail. Et kort, der ikke ændrer noget, var ikke nyttigt.</p>
 
   <h2>Læring</h2>
   <p>Den nyttige enhed for agentsikkerhed er den enkelte handling, ikke agenten. Da jeg først så det sådan, fulgte resten: vurdér fakta pr. handling, hold beslutningen i regler, folk kan læse, og mål den farlige fejl adskilt fra den harmløse.</p>
-  <p>Næste skridt: uafhængig mærkning, Claude-vurderingens egen score, en webversion hvor man indsætter en værktøjsliste, og fem sessioner med PM'er, der kører agenter.</p>
+  <p>Næste skridt: uafhængige vurderinger, Claude-vurderingens egen score, en webversion hvor man indsætter en værktøjsliste, og fem sessioner med PM'er, der kører agenter.</p>
 
   <h2>Om dokumentationen</h2>
   <p class="note-small">Markedstallene kommer fra offentliggjorte undersøgelser og artikler fra 2026 (VentureBeat, Caylent via Campus Technology, Danmarks Statistik via Ingeniøren, vejledning om EU's AI-forordning), listet i <a href="https://github.com/mahrukhzulfiqar/agent-check/blob/main/product/research.md">researchnoterne</a> (på engelsk). De fem agenter er eksempler skrevet til test; career-ops-dk-specifikationen beskriver mit eget projekt. Alle beslutninger står i <a href="https://github.com/mahrukhzulfiqar/agent-check/blob/main/product/decision-log.md">beslutningsloggen</a> (på engelsk).</p>
