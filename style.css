@@ -520,3 +520,7 @@ li.has-photo > div { cursor: pointer; }
 .mp-meta { align-self: end; font-size: 0.85rem; color: var(--ink-faint); }
 .mp-title { align-self: start; font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
 @media (max-width: 52rem) { .more-projects { grid-template-columns: 1fr; } }
+
+/* translated quote */
+.quote-tr { margin: 0.4rem 0 0.5rem; font-size: 0.92rem; color: var(--ink-soft); font-style: italic; }
+.quote-tr span { font-style: normal; color: var(--ink-faint); font-size: 0.85rem; }
