@@ -524,3 +524,8 @@ li.has-photo > div { cursor: pointer; }
 /* translated quote */
 .quote-tr { margin: 0.4rem 0 0.5rem; font-size: 0.92rem; color: var(--ink-soft); font-style: italic; }
 .quote-tr span { font-style: normal; color: var(--ink-faint); font-size: 0.85rem; }
+
+/* event photo gallery */
+.event-gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; align-content: start; }
+.event-body .event-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.event-body .event-gallery img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
