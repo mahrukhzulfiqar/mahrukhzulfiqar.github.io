@@ -529,3 +529,21 @@ li.has-photo > div { cursor: pointer; }
 .event-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; align-content: start; }
 .event-body .event-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
 .event-body .event-gallery img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+
+/* DevCon talk journey */
+.talk-journey { grid-column: 1 / -1; margin-top: 0.5rem; padding: 1.5rem; border-radius: 18px; background: var(--tint); }
+.tj-h { margin: 0 0 0.3rem; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+.tj-sub { margin: 0 0 1.25rem; color: var(--ink-soft); }
+.tj-track { position: relative; height: 2rem; margin: 0 0 0.75rem; }
+.tj-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #c9bdf0; }
+.tj-chip { position: absolute; top: 50%; left: 0; transform: translateY(-50%); background: #6f55c2; color: #fff; font-weight: 700; font-size: 0.8rem; padding: 0.25rem 0.65rem; border-radius: 999px; white-space: nowrap; animation: tj-move 9s ease-in-out infinite; }
+@keyframes tj-move { 0% { left: 0; } 45%, 55% { left: calc(100% - 5.5rem); } 100% { left: 0; } }
+.tj-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+.tj-steps li { background: #fff; border-radius: 14px; padding: 0.9rem; border: 1px solid var(--line); }
+.tj-n { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #ece5fb; color: #4b3a86; font-weight: 700; font-size: 0.8rem; margin-bottom: 0.4rem; }
+.tj-steps strong { display: block; margin-bottom: 0.25rem; }
+.tj-steps span:last-child { display: block; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }
+.tj-hard { margin: 1rem 0 0.4rem; font-size: 0.95rem; }
+.tj-note { margin: 0; font-size: 0.85rem; color: var(--ink-faint); }
+@media (max-width: 52rem) { .tj-steps { grid-template-columns: 1fr; } .tj-track { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tj-chip { animation: none; } }

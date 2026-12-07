@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=38">
+<link rel="stylesheet" href="../style.css?v=39">
 </head>
 <body>
 <div class="wrap">
@@ -100,6 +100,15 @@
         <div>
         <p>Jeg var vært for LEGO Koncernens interne udviklerkonference, DevCon Pilot, for over 1.000 kolleger i Billund, London, København og Budapest. Her holdt jeg også mit første konferenceoplæg om arkitekturen og de tekniske udfordringer ved at koble forbrugsmålerne på LEGO-fabrikken i Jiaxing til skyen.</p>
         <p class="post-link"><a href="https://lnkd.in/p/eZNeYfRZ">Se opslaget på LinkedIn</a></p>
+        </div>
+      
+        <div class="talk-journey">
+          <p class="tj-h">Oplægget på 30 sekunder: følg én måleraflæsning</p>
+          <p class="tj-sub">Jeg fortalte historien ved at følge en enkelt aflæsning, 500 kWh, fra en måler på fabrikken til en bæredygtighedsrapport.</p>
+          <div class="tj-track" aria-hidden="true"><span class="tj-chip">500 kWh</span></div>
+          <ol class="tj-steps"><li><span class="tj-n">1</span><strong>Hvorfor</strong><span>LEGO Koncernen vil reducere sin samlede CO₂-udledning med 37 % inden 2032. Det kræver energidata, man kan stole på.</span></li><li><span class="tj-n">2</span><strong>Måle</strong><span>Målere på fabrikken i Jiaxing registrerer el, gas, vand og solenergi.</span></li><li><span class="tj-n">3</span><strong>Sende</strong><span>Azure IoT Hub sender hver aflæsning sikkert fra fabrikken til skyen.</span></li><li><span class="tj-n">4</span><strong>Lande</strong><span>Spark Streaming indlæser data i Databricks, hvor de bliver renset og struktureret.</span></li><li><span class="tj-n">5</span><strong>Bruge</strong><span>ESG-rapporter og energidashboards sammenligner fabrikkerne og følger udviklingen.</span></li></ol>
+          <p class="tj-hard">Det svære: forskellige arkitekturer på hver lokation, data der gik tabt undervejs, og mange dataformater.</p>
+          <p class="tj-note">Selve slides er interne i LEGO Koncernen, så her er historien uden dem.</p>
         </div>
       </div>
     </details></li>
