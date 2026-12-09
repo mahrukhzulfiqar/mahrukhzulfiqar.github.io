@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>En agentisk jobsøgningspipeline: career-ops-dk-case, Mahrukh Zulfiqar</title>
+<title>career-ops-dk-case, Mahrukh Zulfiqar</title>
 <meta name="description" content="career-ops-dk-produktcase: AI-agenter, der finder, vurderer og forbereder jobansøgninger, mens et menneske altid trykker send.">
 <meta property="og:locale" content="da_DK">
 <meta property="og:type" content="website">
-<meta property="og:title" content="En agentisk jobsøgningspipeline: career-ops-dk-case, Mahrukh Zulfiqar">
+<meta property="og:title" content="career-ops-dk-case, Mahrukh Zulfiqar">
 <meta property="og:description" content="career-ops-dk-produktcase: AI-agenter, der finder, vurderer og forbereder jobansøgninger, mens et menneske altid trykker send.">
 <meta property="og:url" content="https://mahrukhzulfiqar.github.io/da/careerops.html">
 <meta property="og:image" content="https://mahrukhzulfiqar.github.io/img/og-card.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=49">
+<link rel="stylesheet" href="../style.css?v=50">
 </head>
 <body>
 <div class="wrap">
@@ -52,7 +52,7 @@
   <p>Jeg ejer repoet og produktretningen. Jeg skrev produktcasen, beslutningsloggen, succesmålene og roadmappen, designede hvordan AI-agenterne beskrives og styres, og fik systemet til at køre på macOS. Den første version af scanneren og formularudfylderen blev bygget af Talha (talha-zshan på GitHub), og git-historikken viser, hvem der skrev hvilken kode.</p>
 
   <figure class="vis">
-    <img src="../img/careerops/pipeline.svg" alt="Pipeline: find med kode, sortér og vurdér med AI, forbered med kode, udfyld med en afgrænset browseragent, og du sender." loading="lazy">
+    <img width="880" height="270" src="../img/careerops/pipeline.svg" alt="Pipeline: find med kode, sortér og vurdér med AI, forbered med kode, udfyld med en afgrænset browseragent, og du sender." loading="lazy">
     <figcaption>Illustrationerne på siden er på engelsk.</figcaption>
   </figure>
 
@@ -73,7 +73,7 @@
     <li><strong>Det var langsomt at søge, og de hurtige løsninger var usikre.</strong> Hver ansøgning betyder, at de samme oplysninger skal tastes igen. Auto-apply-værktøjer løser det ved at sende for dig og gætte på det, de ikke ved, herunder arbejdstilladelse og løn. Et populært open source-eksempel beder agenten om at gætte bedst muligt, selv på juridiske erklæringer.</li>
   </ul>
   <figure class="vis">
-    <img src="../img/careerops/sources.svg" alt="Danske produktstillinger fundet i én scanning: 13 på Jobindex.dk, 2 på ti virksomheders jobsider." loading="lazy">
+    <img width="880" height="262" src="../img/careerops/sources.svg" alt="Danske produktstillinger fundet i én scanning: 13 på Jobindex.dk, 2 på ti virksomheders jobsider." loading="lazy">
   </figure>
   <p>Den værste fejl er ikke en langsom ansøgning, men en forkert: en ansøgning skrevet til én arbejdsgiver, der lander i en anden arbejdsgivers formular. Den er synlig, kan ikke tages tilbage og virker sjusket.</p>
 
@@ -88,7 +88,7 @@
   </table>
   <p>En regel i en prompt kan ignoreres af en model. En handling, agenten ikke har, kan ikke bruges. Derfor er klik-handlingen erstattet af en beskyttet version, der afviser knapper som submit, send og apply på engelsk og dansk, og navigationen er begrænset til opslagets eget website.</p>
   <figure class="vis">
-    <img src="../img/careerops/submit.svg" alt="Eksempelformular udfyldt af agenten ud fra profilen, løn efterladt som et ubesvaret spørgsmål, Send låst for agenten, med fire guardrails listet." loading="lazy">
+    <img width="880" height="420" src="../img/careerops/submit.svg" alt="Eksempelformular udfyldt af agenten ud fra profilen, løn efterladt som et ubesvaret spørgsmål, Send låst for agenten, med fire guardrails listet." loading="lazy">
     <figcaption>Illustration med testdata. Den rigtige kørsel efterlader formularen åben i en browserfane til gennemsyn.</figcaption>
   </figure>
 
@@ -102,7 +102,7 @@
   <h2>Design af agentisk AI</h2>
   <p>Pipelinen bruger AI fire steder, og hvert sted får kun så meget frihed, som dets fejl kan tåle.</p>
   <figure class="vis">
-    <img src="../img/careerops/autonomy.svg" alt="Autonomistige: sortering kan kun læse, samtalen foreslår, browseragenten handler inden for hegn, vurderingen kører uden opsyn som en dokumenteret undtagelse, og intet har fuld autonomi." loading="lazy">
+    <img width="880" height="410" src="../img/careerops/autonomy.svg" alt="Autonomistige: sortering kan kun læse, samtalen foreslår, browseragenten handler inden for hegn, vurderingen kører uden opsyn som en dokumenteret undtagelse, og intet har fuld autonomi." loading="lazy">
   </figure>
   <table>
     <thead><tr><th>Trin</th><th>Frihed</th><th>Guardrails</th></tr></thead>
@@ -155,5 +155,6 @@
 </footer>
 </div>
 <script data-goatcounter="https://mahrukh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../site.js" defer></script>
 </body>
 </html>

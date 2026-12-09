@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What do Danes grumble about? Grumble case study, Mahrukh Zulfiqar</title>
+<title>Grumble case study, Mahrukh Zulfiqar</title>
 <meta name="description" content="Grumble product case study: an AI-tagged data pipeline that turns Danish app reviews into a ranked product backlog.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="What do Danes grumble about? Grumble case study, Mahrukh Zulfiqar">
+<meta property="og:title" content="Grumble case study, Mahrukh Zulfiqar">
 <meta property="og:description" content="Grumble product case study: an AI-tagged data pipeline that turns Danish app reviews into a ranked product backlog.">
 <meta property="og:url" content="https://mahrukhzulfiqar.github.io/grumble.html">
 <meta property="og:image" content="https://mahrukhzulfiqar.github.io/img/og-card.png">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=49">
+<link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
 <div class="wrap">
@@ -50,7 +50,7 @@
   <p>I chose the apps, defined the questions, designed the data model and the scoring, built the pipeline and tests, and wrote the product docs. It is a solo project.</p>
 
   <figure class="vis">
-    <img src="img/grumble/findings.svg" alt="Top three problems per app. DSB: tickets and check-in, payments, crashes. Rejsekort: tickets and check-in, payments, login. MobilePay: name change to Vipps, payments, updates." loading="lazy">
+    <img width="880" height="412" src="img/grumble/findings.svg" alt="Top three problems per app. DSB: tickets and check-in, payments, crashes. Rejsekort: tickets and check-in, payments, login. MobilePay: name change to Vipps, payments, updates." loading="lazy">
     <figcaption>The top three problems per app, from 1,450 reviews written between January 2025 and November 2026.</figcaption>
   </figure>
 
@@ -92,7 +92,7 @@
 
   <h2>How it works</h2>
   <figure class="vis">
-    <img src="img/grumble/architecture.svg" alt="Ingest Apple reviews, bronze raw store kept locally, silver cleaning without names, Claude tagging, gold DuckDB models, and a ranked backlog." loading="lazy">
+    <img width="880" height="300" src="img/grumble/architecture.svg" alt="Ingest Apple reviews, bronze raw store kept locally, silver cleaning without names, Claude tagging, gold DuckDB models, and a ranked backlog." loading="lazy">
   </figure>
   <ul>
     <li><strong>Bronze, silver, gold.</strong> Raw reviews stay on my machine because they include names. The cleaned silver layer drops author fields, removes duplicates and stops the run if more than 2% of rows are broken. Six SQL models in DuckDB build the facts, dimensions and the backlog mart.</li>
@@ -102,7 +102,7 @@
   </ul>
 
   <figure class="vis">
-    <img src="img/grumble/dashboard.jpg" alt="Grumble dashboard: reviews, average rating and share of 1 or 2 stars per app, negative reviews by theme, and the ranked backlog with user stories and quotes." loading="lazy">
+    <img width="1180" height="1250" src="img/grumble/dashboard.jpg" alt="Grumble dashboard: reviews, average rating and share of 1 or 2 stars per app, negative reviews by theme, and the ranked backlog with user stories and quotes." loading="lazy">
     <figcaption>The daily dashboard. Each backlog item has a user story, acceptance criteria and the quotes behind it.</figcaption>
   </figure>
 
@@ -146,5 +146,6 @@
 </footer>
 </div>
 <script data-goatcounter="https://mahrukh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>

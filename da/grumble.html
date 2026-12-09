@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hvad brokker danskerne sig over? Grumble-case, Mahrukh Zulfiqar</title>
+<title>Grumble-case, Mahrukh Zulfiqar</title>
 <meta name="description" content="Grumble-produktcase: en datapipeline med AI, der gør danske app-anmeldelser til en prioriteret produktbacklog.">
 <meta property="og:locale" content="da_DK">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hvad brokker danskerne sig over? Grumble-case, Mahrukh Zulfiqar">
+<meta property="og:title" content="Grumble-case, Mahrukh Zulfiqar">
 <meta property="og:description" content="Grumble-produktcase: en datapipeline med AI, der gør danske app-anmeldelser til en prioriteret produktbacklog.">
 <meta property="og:url" content="https://mahrukhzulfiqar.github.io/da/grumble.html">
 <meta property="og:image" content="https://mahrukhzulfiqar.github.io/img/og-card.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=49">
+<link rel="stylesheet" href="../style.css?v=50">
 </head>
 <body>
 <div class="wrap">
@@ -52,7 +52,7 @@
   <p>Jeg valgte apps og spørgsmål, designede datamodellen og pointmodellen, byggede pipelinen og testene og skrev produktdokumentationen. Det er et soloprojekt.</p>
 
   <figure class="vis">
-    <img src="../img/grumble/findings.svg" alt="De tre største problemer pr. app. DSB: billetter og check-in, betalinger, nedbrud. Rejsekort: billetter og check-in, betalinger, login. MobilePay: navneskiftet til Vipps, betalinger, opdateringer." loading="lazy">
+    <img width="880" height="412" src="../img/grumble/findings.svg" alt="De tre største problemer pr. app. DSB: billetter og check-in, betalinger, nedbrud. Rejsekort: billetter og check-in, betalinger, login. MobilePay: navneskiftet til Vipps, betalinger, opdateringer." loading="lazy">
     <figcaption>De tre største problemer pr. app ud fra 1.450 anmeldelser skrevet mellem januar 2025 og november 2026. Grafen er på engelsk.</figcaption>
   </figure>
 
@@ -94,7 +94,7 @@
 
   <h2>Sådan virker det</h2>
   <figure class="vis">
-    <img src="../img/grumble/architecture.svg" alt="Hent Apple-anmeldelser, rå bronze-data gemt lokalt, silver-rensning uden navne, Claude-kategorisering, gold-modeller i DuckDB og en prioriteret backlog." loading="lazy">
+    <img width="880" height="300" src="../img/grumble/architecture.svg" alt="Hent Apple-anmeldelser, rå bronze-data gemt lokalt, silver-rensning uden navne, Claude-kategorisering, gold-modeller i DuckDB og en prioriteret backlog." loading="lazy">
   </figure>
   <ul>
     <li><strong>Bronze, silver, gold.</strong> De rå anmeldelser bliver på min egen maskine, fordi de indeholder navne. Silver-laget fjerner forfatterfelter og dubletter og stopper kørslen, hvis mere end 2 % af rækkerne er fejlbehæftede. Seks SQL-modeller i DuckDB bygger fakta, dimensioner og backlog-mart.</li>
@@ -104,7 +104,7 @@
   </ul>
 
   <figure class="vis">
-    <img src="../img/grumble/dashboard.jpg" alt="Grumble-dashboard: anmeldelser, gennemsnitlig vurdering og andel med 1 eller 2 stjerner pr. app, negative anmeldelser pr. tema og den prioriterede backlog med user stories og citater." loading="lazy">
+    <img width="1180" height="1250" src="../img/grumble/dashboard.jpg" alt="Grumble-dashboard: anmeldelser, gennemsnitlig vurdering og andel med 1 eller 2 stjerner pr. app, negative anmeldelser pr. tema og den prioriterede backlog med user stories og citater." loading="lazy">
     <figcaption>Det daglige dashboard. Hvert backlog-punkt har en user story, acceptkriterier og citaterne bag.</figcaption>
   </figure>
 
@@ -148,5 +148,6 @@
 </footer>
 </div>
 <script data-goatcounter="https://mahrukh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../site.js" defer></script>
 </body>
 </html>

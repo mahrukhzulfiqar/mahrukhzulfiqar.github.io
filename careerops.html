@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>An agentic job-search pipeline. career-ops-dk case study, Mahrukh Zulfiqar</title>
+<title>career-ops-dk case study, Mahrukh Zulfiqar</title>
 <meta name="description" content="career-ops-dk product case study: an agentic AI job-search pipeline for Denmark, designed so a human always clicks Submit.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="An agentic job-search pipeline. career-ops-dk case study, Mahrukh Zulfiqar">
+<meta property="og:title" content="career-ops-dk case study, Mahrukh Zulfiqar">
 <meta property="og:description" content="career-ops-dk product case study: an agentic AI job-search pipeline for Denmark, designed so a human always clicks Submit.">
 <meta property="og:url" content="https://mahrukhzulfiqar.github.io/careerops.html">
 <meta property="og:image" content="https://mahrukhzulfiqar.github.io/img/og-card.png">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=49">
+<link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
 <div class="wrap">
@@ -50,7 +50,7 @@
   <p>I own the repository and its product direction. I wrote the product case study, the decision log, the success metrics and the roadmap, designed how the AI agents are described and governed, and made the system run on macOS. The first version of the scanner and form filler was built by Talha (talha-zshan on GitHub), and the git history shows who wrote which code.</p>
 
   <figure class="vis">
-    <img src="img/careerops/pipeline.svg" alt="Pipeline: discover with code, triage and evaluate with AI, prepare with code, fill with a fenced browser agent, and you submit." loading="lazy">
+    <img width="880" height="270" src="img/careerops/pipeline.svg" alt="Pipeline: discover with code, triage and evaluate with AI, prepare with code, fill with a fenced browser agent, and you submit." loading="lazy">
   </figure>
   <div class="stat-strip">
     <div><strong>13 vs 2</strong><span>Danish product roles found on Jobindex vs ten company boards, in one scan</span></div>
@@ -69,7 +69,7 @@
     <li><strong>Applying was slow, and the fast options were unsafe.</strong> Every application means retyping the same details. Auto-apply tools fix that by submitting for you and guessing what they do not know, including work authorisation and salary. One popular open-source example tells the agent to make its best guess, even on legal declarations.</li>
   </ul>
   <figure class="vis">
-    <img src="img/careerops/sources.svg" alt="Danish product roles found in one scan: 13 on Jobindex.dk, 2 across ten company job boards." loading="lazy">
+    <img width="880" height="262" src="img/careerops/sources.svg" alt="Danish product roles found in one scan: 13 on Jobindex.dk, 2 across ten company job boards." loading="lazy">
   </figure>
   <p>The worst failure is not a slow application but a wrong one: a cover letter written for one employer arriving in another employer's form. It is visible, cannot be taken back, and reads as careless.</p>
 
@@ -84,7 +84,7 @@
   </table>
   <p>A rule in a prompt can be ignored by a model. An action the agent does not have cannot be used. So the click action is replaced by a guarded one that refuses submit, send and apply buttons in English and Danish, and navigation is limited to the posting's own website.</p>
   <figure class="vis">
-    <img src="img/careerops/submit.svg" alt="Mock form filled by the agent from the profile, salary left as a stopped question, Submit locked for the agent, with four guardrails listed." loading="lazy">
+    <img width="880" height="420" src="img/careerops/submit.svg" alt="Mock form filled by the agent from the profile, salary left as a stopped question, Submit locked for the agent, with four guardrails listed." loading="lazy">
     <figcaption>Illustration with test data. The real runner leaves the form open in a browser tab for review.</figcaption>
   </figure>
 
@@ -98,7 +98,7 @@
   <h2>Agentic AI design</h2>
   <p>The pipeline uses AI at four points, and each one gets only as much freedom as its mistakes can afford.</p>
   <figure class="vis">
-    <img src="img/careerops/autonomy.svg" alt="Autonomy ladder: triage is read only, conversation suggests, the browser agent acts inside fences, evaluation runs unattended as a documented exception, and nothing has full autonomy." loading="lazy">
+    <img width="880" height="410" src="img/careerops/autonomy.svg" alt="Autonomy ladder: triage is read only, conversation suggests, the browser agent acts inside fences, evaluation runs unattended as a documented exception, and nothing has full autonomy." loading="lazy">
   </figure>
   <table>
     <thead><tr><th>Stage</th><th>Freedom</th><th>Guardrails</th></tr></thead>
@@ -149,5 +149,6 @@
 </footer>
 </div>
 <script data-goatcounter="https://mahrukh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>
