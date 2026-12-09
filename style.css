@@ -698,3 +698,7 @@ main { position: relative; }
   .mn-left::after { content: ""; }
   .notes-on .interests { margin-top: 3.4rem; }
 }
+/* margin notes: align all three the same */
+@media (min-width: 52.01rem) {
+  .it .margin-note { left: 0.25rem; right: auto; bottom: calc(100% + 0.25rem); width: calc(100% - 0.5rem); max-width: none; text-align: left; }
+}
