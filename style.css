@@ -777,3 +777,5 @@ main + .site-foot, .wrap > .site-foot { margin-top: 3rem; }
   .page-head.hero2 { grid-template-columns: 1fr; gap: 1.5rem; }
   .hero2 .me { order: -1; width: 100%; max-width: 17rem; }
 }
+/* home: intro without portrait */
+.intro:not(:has(.portrait)) { grid-template-columns: minmax(0, 1fr); }
