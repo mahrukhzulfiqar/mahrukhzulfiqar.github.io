@@ -635,3 +635,22 @@ li.has-photo > div { cursor: pointer; }
 .lb-copied { margin-top: 1rem; }
 
 @media (prefers-reduced-motion: reduce) { .ph-hint, .lb-dot, .lb-img, .lb-coord em { transition: none; } .lb-dot.done { animation: none; } }
+
+/* about: colour thread */
+#interests .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.thread { display: inline-flex; align-items: center; gap: 0.5rem; }
+.th-lab { font-size: 0.85rem; color: var(--ink-faint); margin-right: 0.15rem; }
+.th-dot { width: 1.15rem; height: 1.15rem; border-radius: 50%; padding: 0; border: 2px solid #fff; background: var(--c); box-shadow: 0 0 0 1px var(--line); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.25s ease; }
+.th-dot:hover { transform: scale(1.15); }
+.th-dot[aria-pressed="true"] { transform: scale(1.2); box-shadow: 0 0 0 2px var(--c), 0 0 14px var(--c); }
+.th-dot:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+#interests img, #photography .ph-open img { transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s ease; }
+.th-dim { opacity: 0.3; filter: saturate(0.6); }
+.threading .th-lit { filter: saturate(1.15); }
+.threading .it-main.th-lit, .threading .ph-open img.th-lit { box-shadow: 0 0 0 0 transparent; }
+
+/* about: golden-hour warm room */
+body { transition: background-color 1.4s ease; }
+body.warm-room { background-color: #fcfbf7; }
+body.warm-room #photography .ph-open { box-shadow: 0 14px 44px -18px var(--glow); }
+@media (prefers-reduced-motion: reduce) { body, #interests img, #photography .ph-open img, .th-dot { transition: none; } }
