@@ -782,3 +782,5 @@ main + .site-foot, .wrap > .site-foot { margin-top: 3rem; }
 /* about: two interest tiles */
 .interests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 30rem) { .interests { grid-template-columns: 1fr; } }
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 52rem) { .stats { grid-template-columns: 1fr; } }
